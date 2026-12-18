@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹소설 작업실</title>
+<!--PWA-HEAD-->
+<meta name="claude:search" content="웹소설 작업실: 성공작 후킹 포인트 분석, 장르별 포인트 가이드(로맨스, 로판, 현판, 판타지, 무협, 미스터리, 라노벨, BL), 작품 기획, 회차 원고 쓰기와 분량·절단 점검">
+<style>
+:root{--g:#c8456a;--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--sub:#5d5d63;--line:#e2e0db;--soft:#efede8;--ok:#2e7d4f;--warn:#b25d00}
+[data-theme=dark]{--bg:#141416;--card:#1e1e21;--ink:#ececee;--sub:#a3a3aa;--line:#323236;--soft:#26262a;--ok:#5cc48a;--warn:#f0a040}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap}
+.logo i{display:block;width:12px;height:22px;border-radius:3px;background:var(--g)}
+.cur{flex:1;min-width:0;font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.save{font-size:12px;color:var(--sub);white-space:nowrap}
+nav{display:flex;gap:2px;max-width:1100px;margin:0 auto;padding:0 10px;overflow-x:auto}
+nav button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav button.on{color:var(--ink);border-bottom-color:var(--g)}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
+.view{display:none}.view.on{display:block}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.gtab{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.gtab b{width:8px;height:8px;border-radius:50%;display:inline-block}
+.gtab.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.band{border-left:5px solid var(--g);padding:4px 0 4px 14px;margin-bottom:14px}
+.band h2{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid .card{margin:0}
+ul.pts{margin:0;padding-left:18px}ul.pts li{margin:3px 0}
+.lg{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.k{font-size:12px;font-weight:700;color:var(--g);letter-spacing:.02em;margin-bottom:6px}
+label.f{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.btn{max-width:100%;white-space:normal;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px;cursor:pointer}
+.chk input{margin-top:4px;accent-color:var(--g)}
+table.arc{width:100%;border-collapse:collapse;font-size:14px}
+table.arc th{text-align:left;font-size:12px;color:var(--sub);padding:4px}
+table.arc td{padding:3px}
+table.arc input{padding:6px 8px}
+.ed{display:grid;grid-template-columns:200px 1fr 300px;gap:14px;align-items:start}
+.eps{display:flex;flex-direction:column;gap:4px}
+.ep{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 10px;cursor:pointer;text-align:left;font-size:13px}
+.ep.on{border-color:var(--g);box-shadow:inset 3px 0 0 var(--g)}
+.ep small{display:block;color:var(--sub)}
+#body{font-family:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo",serif;font-size:16px;line-height:1.9;min-height:60vh;padding:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--soft);border-radius:8px;padding:8px 10px}
+.st b{display:block;font-size:18px}.st span{font-size:12px;color:var(--sub)}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g)}
+.tip{font-size:13px;padding:6px 0;border-top:1px dashed var(--line)}
+.tip.ok::before{content:"● ";color:var(--ok)}.tip.w::before{content:"● ";color:var(--warn)}
+.phone{width:300px;max-width:100%;margin:0 auto;border:8px solid var(--ink);border-radius:26px;height:520px;overflow:auto;background:var(--card);padding:18px 14px;font-family:"Noto Serif KR",serif;font-size:14px;line-height:1.85}
+.phone p{margin:0 0 12px}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.work{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;cursor:pointer;border-top:5px solid var(--wc,var(--g))}
+.work.on{box-shadow:0 0 0 2px var(--wc,var(--g))}
+.ai{white-space:pre-wrap;font-size:14px;background:var(--soft);border-radius:8px;padding:12px;margin-top:10px;max-height:420px;overflow:auto}
+.hide{display:none!important}
+.sbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.days{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:8px;border-bottom:1px solid var(--line)}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--sub)}
+.days i{display:block;width:100%;max-width:22px;background:var(--g);border-radius:3px 3px 0 0;min-height:2px}
+.days i.lo{opacity:.4}
+input[type=number]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px}
+.warn{color:var(--warn);font-size:13px}
+.hit{scroll-margin-top:110px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;border-left:5px solid var(--hc)}
+.hit>button{all:unset;display:block;width:100%;box-sizing:border-box;padding:14px 16px;cursor:pointer}
+.hit>button:focus-visible{outline:2px solid var(--hc)}
+.hit .ti{font-size:17px;font-weight:700}.hit .by{font-size:13px;color:var(--sub);margin-left:6px;font-weight:400}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin:6px 4px 0 0;background:var(--soft);color:var(--ink)}
+.hit .det{padding:0 16px 16px}
+.hq{border-left:3px solid var(--hc);padding:6px 12px;margin:8px 0 12px;font-weight:600;background:var(--soft);border-radius:0 8px 8px 0}
+.hp{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;margin:10px 0}
+.hp b.n{width:24px;height:24px;border-radius:50%;background:var(--hc);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.hp .ht{font-weight:700}.hp .hd{grid-column:2;font-size:14px;color:var(--sub)}
+.hk{font-size:14px;padding:8px 0;border-top:1px dashed var(--line)}
+.hk b{color:var(--g)}
+.empty{text-align:center;padding:30px 10px;color:var(--sub)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal .card{max-width:720px;width:100%;max-height:90vh;overflow:auto}
+@media (max-width:900px){.ed{grid-template-columns:1fr}.eps{flex-direction:row;overflow-x:auto}.ep{min-width:120px}}
+@media (max-width:480px){nav button{padding:10px 9px;font-size:14px}main{padding:14px 10px 70px}.top{padding:8px 10px}.cur{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo"><i></i>웹소설 작업실</div><div class="cur" id="cur"></div><div class="save" id="save"></div>
+ <button class="btn sm" id="theme" aria-label="테마 전환">다크</button></div>
+ <nav id="nav">
+  <button data-v="guide" class="on">장르 가이드</button>
+  <button data-v="hits">성공작 분석</button>
+  <button data-v="serial">연재 비법</button>
+  <button data-v="plan">작품 기획</button>
+  <button data-v="write">회차 쓰기</button>
+  <button data-v="works">내 작품</button>
+ </nav>
+</header>
+<main>
+<section class="view on" id="v-guide">
+ <h2>장르별 포인트</h2><div class="muted">장르를 고르면 독자 기대, 인기 키워드, 1화 체크리스트, 연재 리듬, 피해야 할 실수를 볼 수 있어요.</div>
+ <div class="gtabs" id="gtabs"></div>
+ <div id="gbody"></div>
+ <div class="card" style="margin-top:6px"><h3>모든 장르 공통 포인트</h3><div class="grid" id="common"></div></div>
+</section>
+
+<section class="view" id="v-hits">
+ <h2>성공작 후킹 분석</h2><div class="muted">잘 알려진 작품이 어떤 지점에서 독자를 붙잡았는지 짚어 봅니다. 작품 소개와 기본 설정만 요약했고 원문은 인용하지 않았어요.</div>
+ <div class="card" style="margin-top:12px;padding:12px">
+  <div class="k">장르</div><div class="chips" id="h-genre"></div>
+  <div class="k" style="margin-top:10px">후킹 유형</div><div class="chips" id="h-type"></div>
+ </div>
+ <div id="h-list"></div>
+ <div class="card"><h3>후킹 유형 사전</h3><div class="muted">유형을 눌러 내 작품 기획에 추가할 수 있어요.</div><div class="grid" id="h-dict" style="margin-top:10px"></div></div>
+</section>
+
+<section class="view" id="v-serial">
+ <h2>꾸준히 연재하는 비법</h2><div class="muted">후킹으로 독자를 데려왔다면, 이제 끝까지 데려가야 해요. 작가의 연재 습관과 긴 연재를 지탱하는 구조를 정리했어요.</div>
+ <div class="card" id="s-manage" style="margin-top:12px"></div>
+ <div class="card"><h3>작가의 연재 습관</h3><div class="grid" id="s-habit"></div></div>
+ <div class="card"><h3>긴 연재를 지탱하는 구조</h3><div class="grid" id="s-struct"></div></div>
+ <div class="card"><h3>중반 처짐을 막는 6가지 방법</h3><div class="grid" id="s-slump"></div></div>
+ <div class="card"><h3>장르별 연재 엔진</h3><div class="muted">이 장르는 무엇으로 긴 연재를 굴러가게 하나요?</div><div id="s-engine" style="margin-top:8px"></div></div>
+ <div class="card"><h3>성공작은 긴 연재를 어떻게 이어 갔나</h3><div class="chips" id="s-rg" style="margin-bottom:8px"></div><div id="s-run"></div></div>
+</section>
+
+<section class="view" id="v-plan">
+ <div id="plan-empty" class="card empty">작품이 없어요. <button class="btn p" data-act="new">새 작품 만들기</button></div>
+ <div id="plan-form" class="hide">
+  <div class="card">
+   <div class="row"><div><label class="f" for="p-title">작품 제목</label><input type="text" id="p-title" maxlength="80"></div>
+   <div><label class="f" for="p-genre">장르</label><select id="p-genre"></select></div></div>
+   <label class="f">키워드(트로프) <span class="muted">— 장르 인기 키워드에서 고르세요</span></label>
+   <div class="chips" id="p-tropes"></div>
+   <label class="f" for="p-log">로그라인(한두 문장 요약)</label>
+   <textarea id="p-log" rows="2" placeholder=""></textarea>
+   <div class="muted" id="p-logex"></div>
+  </div>
+  <div class="card"><h3>인물</h3>
+   <div class="row"><div><label class="f" for="p-want">주인공의 목표(원하는 것)</label><input type="text" id="p-want"></div>
+   <div><label class="f" for="p-lack">주인공의 결핍(약점·상처)</label><input type="text" id="p-lack"></div></div>
+   <div class="row"><div><label class="f" for="p-power">주인공의 무기(능력·지식·매력)</label><input type="text" id="p-power"></div>
+   <div><label class="f" for="p-rival">상대역·라이벌·적</label><input type="text" id="p-rival"></div></div>
+   <div class="muted" id="p-herotip" style="margin-top:8px"></div>
+   <label class="f" for="p-world">세계관·배경 메모</label><textarea id="p-world" rows="3"></textarea>
+  </div>
+  <div class="card"><h3>내 작품의 후킹 포인트</h3><div class="muted">성공작에서 쓰인 후킹 유형 중 내 작품에 쓸 것을 고르고, 질문에 답해 보세요.</div>
+   <div class="chips" id="p-hooks" style="margin-top:8px"></div>
+   <div id="p-hookq"></div>
+   <label class="f" for="p-hooknote">1화가 독자에게 던지는 질문(한 문장)</label>
+   <input type="text" id="p-hooknote" placeholder="예) 결말을 아는 단 한 사람은 이 세계에서 어떻게 살아남을까?">
+  </div>
+  <div class="card"><h3>회차 설계(아크)</h3><div class="muted">주요 회차마다 사건과 엔딩 훅(절단 지점)을 적어두세요.</div>
+   <table class="arc"><thead><tr><th style="width:70px">회차</th><th>사건</th><th>엔딩 훅</th><th style="width:36px"></th></tr></thead><tbody id="p-arc"></tbody></table>
+   <button class="btn sm" id="arc-add" style="margin-top:8px">+ 행 추가</button>
+  </div>
+  <div class="card"><h3>기획 체크리스트 <span class="muted" id="p-ckn"></span></h3><div id="p-ck"></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-write">
+ <div id="write-empty" class="card empty">먼저 작품을 만들어 주세요. <button class="btn p" data-act="new">새 작품 만들기</button></div>
+ <div class="ed hide" id="write-ed">
+  <div><div class="row" style="margin-bottom:8px"><button class="btn sm p" id="ep-add">+ 새 회차</button></div><div class="eps" id="eps"></div></div>
+  <div>
+   <div class="card" style="padding:12px">
+    <div class="row"><div style="flex:3"><input type="text" id="ep-title" placeholder="회차 제목" maxlength="80"></div>
+    <div style="flex:0 0 auto;min-width:0;display:flex;gap:6px"><button class="btn sm" id="ep-prev">모바일 미리보기</button><button class="btn sm" id="ep-exp">내보내기</button><button class="btn sm" id="ep-del">삭제</button></div></div>
+   </div>
+   <textarea id="body" class="card" placeholder="여기에 원고를 쓰세요. 문단은 짧게, 대사는 줄을 바꿔서."></textarea>
+  </div>
+  <div>
+   <div class="card"><h3>원고 점검</h3><div class="stats" id="stats"></div><div id="tips" style="margin-top:8px"></div></div>
+   <div class="card"><h3 id="ck-h">회차 체크리스트</h3><div id="ep-ck"></div></div>
+   <div class="card hide" id="ai-card"><h3>장르 포인트 피드백</h3><div class="muted">이 회차 원고를 장르 포인트 기준으로 Claude가 읽고 의견을 줍니다.</div>
+    <button class="btn p" id="ai-go" style="margin-top:8px">피드백 받기</button><div class="ai hide" id="ai-out"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-works">
+ <div class="row" style="align-items:center;margin-bottom:12px"><div><h2>내 작품</h2><div class="muted" id="store-note"></div></div><div style="flex:0 0 auto;min-width:0"><button class="btn p" data-act="new">+ 새 작품</button></div></div>
+ <div class="works" id="works"></div>
+ <div class="row hide" id="work-tools" style="margin-top:14px"><div style="flex:0 0 auto;min-width:0;display:flex;gap:6px"><button class="btn sm" id="w-exp">작품 전체 내보내기</button><button class="btn sm" id="w-del">이 작품 삭제</button></div></div>
+ <div class="card hide" id="backup" style="margin-top:14px"><h3>백업과 복원</h3><div class="muted">작품은 이 휴대폰(브라우저)에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 백업 파일을 저장하세요.</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm p" id="bk-save">백업 파일 저장</button><button class="btn sm" id="bk-load">백업 불러오기</button><input type="file" id="bk-file" accept=".json,application/json" class="hide"></div>
+  <div class="muted" id="bk-msg" style="margin-top:6px"></div></div>
+</section>
+</main>
+<div class="modal hide" id="modal"><div class="card"><div class="row" style="align-items:center"><h3 id="m-h" style="margin:0"></h3><div style="flex:0 0 auto;min-width:0"><button class="btn sm" id="m-x">닫기</button></div></div><div id="m-b" style="margin-top:12px"></div></div></div>
+<script>

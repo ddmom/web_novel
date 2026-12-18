@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹소설 작업실</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d1d1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="웹소설 작업실">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="claude:search" content="웹소설 작업실: 성공작 후킹 포인트 분석, 장르별 포인트 가이드(로맨스, 로판, 현판, 판타지, 무협, 미스터리, 라노벨, BL), 작품 기획, 회차 원고 쓰기와 분량·절단 점검">
+<style>
+:root{--g:#c8456a;--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--sub:#5d5d63;--line:#e2e0db;--soft:#efede8;--ok:#2e7d4f;--warn:#b25d00}
+[data-theme=dark]{--bg:#141416;--card:#1e1e21;--ink:#ececee;--sub:#a3a3aa;--line:#323236;--soft:#26262a;--ok:#5cc48a;--warn:#f0a040}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap}
+.logo i{display:block;width:12px;height:22px;border-radius:3px;background:var(--g)}
+.cur{flex:1;min-width:0;font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.save{font-size:12px;color:var(--sub);white-space:nowrap}
+nav{display:flex;gap:2px;max-width:1100px;margin:0 auto;padding:0 10px;overflow-x:auto}
+nav button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav button.on{color:var(--ink);border-bottom-color:var(--g)}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
+.view{display:none}.view.on{display:block}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.gtab{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.gtab b{width:8px;height:8px;border-radius:50%;display:inline-block}
+.gtab.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.band{border-left:5px solid var(--g);padding:4px 0 4px 14px;margin-bottom:14px}
+.band h2{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid .card{margin:0}
+ul.pts{margin:0;padding-left:18px}ul.pts li{margin:3px 0}
+.lg{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.k{font-size:12px;font-weight:700;color:var(--g);letter-spacing:.02em;margin-bottom:6px}
+label.f{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.btn{max-width:100%;white-space:normal;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px;cursor:pointer}
+.chk input{margin-top:4px;accent-color:var(--g)}
+table.arc{width:100%;border-collapse:collapse;font-size:14px}
+table.arc th{text-align:left;font-size:12px;color:var(--sub);padding:4px}
+table.arc td{padding:3px}
+table.arc input{padding:6px 8px}
+.ed{display:grid;grid-template-columns:200px 1fr 300px;gap:14px;align-items:start}
+.eps{display:flex;flex-direction:column;gap:4px}
+.ep{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 10px;cursor:pointer;text-align:left;font-size:13px}
+.ep.on{border-color:var(--g);box-shadow:inset 3px 0 0 var(--g)}
+.ep small{display:block;color:var(--sub)}
+#body{font-family:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo",serif;font-size:16px;line-height:1.9;min-height:60vh;padding:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--soft);border-radius:8px;padding:8px 10px}
+.st b{display:block;font-size:18px}.st span{font-size:12px;color:var(--sub)}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g)}
+.tip{font-size:13px;padding:6px 0;border-top:1px dashed var(--line)}
+.tip.ok::before{content:"● ";color:var(--ok)}.tip.w::before{content:"● ";color:var(--warn)}
+.phone{width:300px;max-width:100%;margin:0 auto;border:8px solid var(--ink);border-radius:26px;height:520px;overflow:auto;background:var(--card);padding:18px 14px;font-family:"Noto Serif KR",serif;font-size:14px;line-height:1.85}
+.phone p{margin:0 0 12px}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.work{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;cursor:pointer;border-top:5px solid var(--wc,var(--g))}
+.work.on{box-shadow:0 0 0 2px var(--wc,var(--g))}
+.ai{white-space:pre-wrap;font-size:14px;background:var(--soft);border-radius:8px;padding:12px;margin-top:10px;max-height:420px;overflow:auto}
+.hide{display:none!important}
+.sbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.days{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:8px;border-bottom:1px solid var(--line)}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--sub)}
+.days i{display:block;width:100%;max-width:22px;background:var(--g);border-radius:3px 3px 0 0;min-height:2px}
+.days i.lo{opacity:.4}
+input[type=number]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px}
+.warn{color:var(--warn);font-size:13px}
+.hit{scroll-margin-top:110px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;border-left:5px solid var(--hc)}
+.hit>button{all:unset;display:block;width:100%;box-sizing:border-box;padding:14px 16px;cursor:pointer}
+.hit>button:focus-visible{outline:2px solid var(--hc)}
+.hit .ti{font-size:17px;font-weight:700}.hit .by{font-size:13px;color:var(--sub);margin-left:6px;font-weight:400}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin:6px 4px 0 0;background:var(--soft);color:var(--ink)}
+.hit .det{padding:0 16px 16px}
+.hq{border-left:3px solid var(--hc);padding:6px 12px;margin:8px 0 12px;font-weight:600;background:var(--soft);border-radius:0 8px 8px 0}
+.hp{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;margin:10px 0}
+.hp b.n{width:24px;height:24px;border-radius:50%;background:var(--hc);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.hp .ht{font-weight:700}.hp .hd{grid-column:2;font-size:14px;color:var(--sub)}
+.hk{font-size:14px;padding:8px 0;border-top:1px dashed var(--line)}
+.hk b{color:var(--g)}
+.empty{text-align:center;padding:30px 10px;color:var(--sub)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal .card{max-width:720px;width:100%;max-height:90vh;overflow:auto}
+@media (max-width:900px){.ed{grid-template-columns:1fr}.eps{flex-direction:row;overflow-x:auto}.ep{min-width:120px}}
+@media (max-width:480px){nav button{padding:10px 9px;font-size:14px}main{padding:14px 10px 70px}.top{padding:8px 10px}.cur{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo"><i></i>웹소설 작업실</div><div class="cur" id="cur"></div><div class="save" id="save"></div>
+ <button class="btn sm" id="theme" aria-label="테마 전환">다크</button></div>
+ <nav id="nav">
+  <button data-v="guide" class="on">장르 가이드</button>
+  <button data-v="hits">성공작 분석</button>
+  <button data-v="serial">연재 비법</button>
+  <button data-v="plan">작품 기획</button>
+  <button data-v="write">회차 쓰기</button>
+  <button data-v="works">내 작품</button>
+ </nav>
+</header>
+<main>
+<section class="view on" id="v-guide">
+ <h2>장르별 포인트</h2><div class="muted">장르를 고르면 독자 기대, 인기 키워드, 1화 체크리스트, 연재 리듬, 피해야 할 실수를 볼 수 있어요.</div>
+ <div class="gtabs" id="gtabs"></div>
+ <div id="gbody"></div>
+ <div class="card" style="margin-top:6px"><h3>모든 장르 공통 포인트</h3><div class="grid" id="common"></div></div>
+</section>
+
+<section class="view" id="v-hits">
+ <h2>성공작 후킹 분석</h2><div class="muted">잘 알려진 작품이 어떤 지점에서 독자를 붙잡았는지 짚어 봅니다. 작품 소개와 기본 설정만 요약했고 원문은 인용하지 않았어요.</div>
+ <div class="card" style="margin-top:12px;padding:12px">
+  <div class="k">장르</div><div class="chips" id="h-genre"></div>
+  <div class="k" style="margin-top:10px">후킹 유형</div><div class="chips" id="h-type"></div>
+ </div>
+ <div id="h-list"></div>
+ <div class="card"><h3>후킹 유형 사전</h3><div class="muted">유형을 눌러 내 작품 기획에 추가할 수 있어요.</div><div class="grid" id="h-dict" style="margin-top:10px"></div></div>
+</section>
+
+<section class="view" id="v-serial">
+ <h2>꾸준히 연재하는 비법</h2><div class="muted">후킹으로 독자를 데려왔다면, 이제 끝까지 데려가야 해요. 작가의 연재 습관과 긴 연재를 지탱하는 구조를 정리했어요.</div>
+ <div class="card" id="s-manage" style="margin-top:12px"></div>
+ <div class="card"><h3>작가의 연재 습관</h3><div class="grid" id="s-habit"></div></div>
+ <div class="card"><h3>긴 연재를 지탱하는 구조</h3><div class="grid" id="s-struct"></div></div>
+ <div class="card"><h3>중반 처짐을 막는 6가지 방법</h3><div class="grid" id="s-slump"></div></div>
+ <div class="card"><h3>장르별 연재 엔진</h3><div class="muted">이 장르는 무엇으로 긴 연재를 굴러가게 하나요?</div><div id="s-engine" style="margin-top:8px"></div></div>
+ <div class="card"><h3>성공작은 긴 연재를 어떻게 이어 갔나</h3><div class="chips" id="s-rg" style="margin-bottom:8px"></div><div id="s-run"></div></div>
+</section>
+
+<section class="view" id="v-plan">
+ <div id="plan-empty" class="card empty">작품이 없어요. <button class="btn p" data-act="new">새 작품 만들기</button></div>
+ <div id="plan-form" class="hide">
+  <div class="card">
+   <div class="row"><div><label class="f" for="p-title">작품 제목</label><input type="text" id="p-title" maxlength="80"></div>
+   <div><label class="f" for="p-genre">장르</label><select id="p-genre"></select></div></div>
+   <label class="f">키워드(트로프) <span class="muted">— 장르 인기 키워드에서 고르세요</span></label>
+   <div class="chips" id="p-tropes"></div>
+   <label class="f" for="p-log">로그라인(한두 문장 요약)</label>
+   <textarea id="p-log" rows="2" placeholder=""></textarea>
+   <div class="muted" id="p-logex"></div>
+  </div>
+  <div class="card"><h3>인물</h3>
+   <div class="row"><div><label class="f" for="p-want">주인공의 목표(원하는 것)</label><input type="text" id="p-want"></div>
+   <div><label class="f" for="p-lack">주인공의 결핍(약점·상처)</label><input type="text" id="p-lack"></div></div>
+   <div class="row"><div><label class="f" for="p-power">주인공의 무기(능력·지식·매력)</label><input type="text" id="p-power"></div>
+   <div><label class="f" for="p-rival">상대역·라이벌·적</label><input type="text" id="p-rival"></div></div>
+   <div class="muted" id="p-herotip" style="margin-top:8px"></div>
+   <label class="f" for="p-world">세계관·배경 메모</label><textarea id="p-world" rows="3"></textarea>
+  </div>
+  <div class="card"><h3>내 작품의 후킹 포인트</h3><div class="muted">성공작에서 쓰인 후킹 유형 중 내 작품에 쓸 것을 고르고, 질문에 답해 보세요.</div>
+   <div class="chips" id="p-hooks" style="margin-top:8px"></div>
+   <div id="p-hookq"></div>
+   <label class="f" for="p-hooknote">1화가 독자에게 던지는 질문(한 문장)</label>
+   <input type="text" id="p-hooknote" placeholder="예) 결말을 아는 단 한 사람은 이 세계에서 어떻게 살아남을까?">
+  </div>
+  <div class="card"><h3>회차 설계(아크)</h3><div class="muted">주요 회차마다 사건과 엔딩 훅(절단 지점)을 적어두세요.</div>
+   <table class="arc"><thead><tr><th style="width:70px">회차</th><th>사건</th><th>엔딩 훅</th><th style="width:36px"></th></tr></thead><tbody id="p-arc"></tbody></table>
+   <button class="btn sm" id="arc-add" style="margin-top:8px">+ 행 추가</button>
+  </div>
+  <div class="card"><h3>기획 체크리스트 <span class="muted" id="p-ckn"></span></h3><div id="p-ck"></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-write">
+ <div id="write-empty" class="card empty">먼저 작품을 만들어 주세요. <button class="btn p" data-act="new">새 작품 만들기</button></div>
+ <div class="ed hide" id="write-ed">
+  <div><div class="row" style="margin-bottom:8px"><button class="btn sm p" id="ep-add">+ 새 회차</button></div><div class="eps" id="eps"></div></div>
+  <div>
+   <div class="card" style="padding:12px">
+    <div class="row"><div style="flex:3"><input type="text" id="ep-title" placeholder="회차 제목" maxlength="80"></div>
+    <div style="flex:0 0 auto;min-width:0;display:flex;gap:6px"><button class="btn sm" id="ep-prev">모바일 미리보기</button><button class="btn sm" id="ep-exp">내보내기</button><button class="btn sm" id="ep-del">삭제</button></div></div>
+   </div>
+   <textarea id="body" class="card" placeholder="여기에 원고를 쓰세요. 문단은 짧게, 대사는 줄을 바꿔서."></textarea>
+  </div>
+  <div>
+   <div class="card"><h3>원고 점검</h3><div class="stats" id="stats"></div><div id="tips" style="margin-top:8px"></div></div>
+   <div class="card"><h3 id="ck-h">회차 체크리스트</h3><div id="ep-ck"></div></div>
+   <div class="card hide" id="ai-card"><h3>장르 포인트 피드백</h3><div class="muted">이 회차 원고를 장르 포인트 기준으로 Claude가 읽고 의견을 줍니다.</div>
+    <button class="btn p" id="ai-go" style="margin-top:8px">피드백 받기</button><div class="ai hide" id="ai-out"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-works">
+ <div class="row" style="align-items:center;margin-bottom:12px"><div><h2>내 작품</h2><div class="muted" id="store-note"></div></div><div style="flex:0 0 auto;min-width:0"><button class="btn p" data-act="new">+ 새 작품</button></div></div>
+ <div class="works" id="works"></div>
+ <div class="row hide" id="work-tools" style="margin-top:14px"><div style="flex:0 0 auto;min-width:0;display:flex;gap:6px"><button class="btn sm" id="w-exp">작품 전체 내보내기</button><button class="btn sm" id="w-del">이 작품 삭제</button></div></div>
+ <div class="card hide" id="backup" style="margin-top:14px"><h3>백업과 복원</h3><div class="muted">작품은 이 휴대폰(브라우저)에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 백업 파일을 저장하세요.</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm p" id="bk-save">백업 파일 저장</button><button class="btn sm" id="bk-load">백업 불러오기</button><input type="file" id="bk-file" accept=".json,application/json" class="hide"></div>
+  <div class="muted" id="bk-msg" style="margin-top:6px"></div></div>
+</section>
+</main>
+<div class="modal hide" id="modal"><div class="card"><div class="row" style="align-items:center"><h3 id="m-h" style="margin:0"></h3><div style="flex:0 0 auto;min-width:0"><button class="btn sm" id="m-x">닫기</button></div></div><div id="m-b" style="margin-top:12px"></div></div></div>
+<script>
+const GENRES = [
+{id:'romance', name:'로맨스', c:'#c8456a',
+ def:'두 사람의 관계 변화가 곧 이야기의 본체. 사건은 감정선을 움직이기 위해 존재한다.',
+ expect:['설렘 포인트가 회차마다 최소 한 번','남주(상대역)의 매력이 초반에 분명히 드러남','오해·장애물이 있어도 결국 “둘이 이어질 것”이라는 신뢰','감정 변화의 단계(호감→갈등→확신)가 차근차근 쌓이는 맛'],
+ tropes:['계약연애','계약결혼','재회물','오피스','혐관(혐오→사랑)','짝사랑','신분차이','선결혼후연애','후회남','직진남','캠퍼스','소꿉친구','다정남','집착남','능력녀'],
+ ep1:['첫 장면에 여주(시점 인물)의 상황과 결핍을 보여준다','상대역을 1화 안에 등장시키거나 강하게 예고한다','두 사람이 엮일 수밖에 없는 계기(사건·계약·재회)를 만든다','“이 둘, 앞으로 어떻게 될까?”로 끝낸다','배경 설명보다 대화·행동으로 관계를 보여준다'],
+ rhythm:['3~5화 안에 관계의 판이 깔려야 한다(계약 성립, 동거 시작 등)','오해·갈등은 너무 길게 끌지 말고 몇 회 안에 한 번씩 풀어 준다','설렘 장면과 갈등 장면을 교대로 배치해 감정 피로를 줄인다'],
+ avoid:['상대역이 매력 없이 무례하기만 한 경우','주인공이 수동적으로 끌려다니기만 하는 전개','오해가 대화 한 번이면 풀릴 일인데 수십 화 지속','조연 연애가 메인보다 길어지는 구성'],
+ hero:['여주의 직업·목표를 구체적으로(“평범한 회사원”보다 “3년 차 계약직 번역가”)','상대역에게 겉과 속의 차이(갭)를 하나 준다','둘의 결핍이 서로를 채우는 구조로 설계한다'],
+ logline:'파혼 통보를 받은 날, 계약직 번역가는 같은 날 이혼 서류를 든 재벌 3세와 한 엘리베이터에 갇힌다.',
+ plan:['두 주인공의 결핍과 서로를 채우는 지점이 정해졌다','둘을 붙여 놓는 장치(계약·동거·업무)가 있다','관계 단계별 전환점(첫 설렘, 첫 위기, 고백)을 회차에 배치했다','주요 갈등의 원인과 해소 시점을 정했다','결말 방향(해피엔딩 여부)을 정했다'],
+ epcheck:['이번 화에 설렘(또는 감정 변화) 장면이 있다','두 주인공의 상호작용이 충분하다','감정 묘사가 행동·대사로 드러난다','다음 화의 관계 변화를 기대하게 끝난다']},
+{id:'rofan', name:'로맨스판타지', c:'#7a56c2',
+ def:'서양풍 판타지 세계(제국·귀족·마법)에서 펼쳐지는 로맨스. 빙의·회귀·환생이 대표적 진입 장치.',
+ expect:['주인공이 “원작 지식·전생 기억” 같은 무기로 운명을 바꾸는 쾌감','화려한 신분·드레스·무도회 등 세계의 즐거움','남주의 압도적 매력(대공·황태자·기사단장 등)','악역·가족에게 당하던 처지에서 벗어나는 사이다'],
+ tropes:['빙의','회귀','환생','악녀','육아물','계약결혼','시한부','북부대공','황태자','집착남주','가족 후회','아카데미','성녀','역하렘','정략결혼'],
+ ep1:['주인공이 처한 위기(죽음 예정·학대·파혼)를 빠르게 제시한다','빙의·회귀 사실과 “이대로면 죽는다” 같은 목표를 분명히 한다','세계관 설명은 주인공의 위기와 엮어 최소한만','남주 또는 핵심 인물을 등장·예고한다','주인공의 첫 선택으로 운명이 틀어지기 시작하며 끝낸다'],
+ rhythm:['초반 10화 안에 생존 플래그를 하나씩 꺾는 작은 성취를 쌓는다','원작 전개와 달라지는 지점마다 독자에게 확인시켜 준다','로맨스 진전과 세계관 사건(음모·전쟁)을 교차 배치한다'],
+ avoid:['1화부터 가문 계보·제국 역사를 길게 설명','주인공이 원작 지식이 있는데도 매번 무력하게 당함','남주가 너무 늦게(20화 이후) 등장','설정 용어가 과도하게 많아 읽기 피곤함'],
+ hero:['빙의 전 인생(현대인의 직업·성격)이 현재 행동에 영향을 주게 한다','주인공만의 생존 전략을 하나 정한다(돈, 마법, 정보 등)','남주에게 주인공만 아는 약점이나 비밀을 준다'],
+ logline:'읽다 만 소설 속 악녀로 눈을 떴다. 남은 시간은 처형까지 1년, 살 길은 북부의 저주받은 대공과의 계약결혼뿐.',
+ plan:['빙의·회귀 등 진입 장치와 원작(또는 전생)의 결말을 정했다','주인공의 생존 목표와 기한이 있다','세계관 핵심 설정을 3줄 이내로 요약할 수 있다','남주의 등장 시점과 매력 포인트를 정했다','악역·가족 등 갈등 축과 사이다 시점을 배치했다'],
+ epcheck:['주인공이 운명을 바꾸는 행동을 했다','세계관 설명이 장면 속에 녹아 있다','남주(또는 로맨스) 진전이 있다','원작과 달라진 점이 드러난다']},
+{id:'hyunpan', name:'현대판타지', c:'#2f6fd0',
+ def:'현대 한국(또는 지구)을 배경으로 각성·회귀·시스템 등 비일상 능력이 더해진 성장물.',
+ expect:['주인공이 빠르게 강해지는 성장의 손맛','“나만 아는” 정보·능력에서 오는 우월감','무시하던 사람들이 놀라는 반전(사이다)','레벨·스탯·랭킹처럼 수치로 보이는 성장'],
+ tropes:['헌터','게이트·던전','회귀','상태창·시스템','재벌','연예계','스포츠','전문직(의사·변호사)','투자·주식','각성','탑 등반','아포칼립스','귀환자','먼치킨','레벨업'],
+ ep1:['주인공의 바닥(무시받는 처지·실패)을 짧고 강렬하게 보여준다','각성·회귀·시스템 등 능력의 계기를 1화 안에 준다','능력의 규칙을 독자가 바로 이해할 수 있게 한다','“이걸로 뭘 할 수 있을까”라는 기대를 남긴다','1화 끝에 첫 성장·첫 보상의 예고를 둔다'],
+ rhythm:['2~3화마다 작은 보상(레벨업·스킬·돈)을 준다','10화 안팎에 첫 대형 사이다(무시하던 상대 압도)를 배치한다','성장 곡선이 정체되면 새 무대(더 큰 던전·더 큰 시장)로 옮긴다'],
+ avoid:['능력이 생겼는데 활용 장면이 늦게 나옴','상태창 수치를 매 화 길게 나열','주인공이 이유 없이 너무 착해서 답답함','강해진 뒤 긴장감이 사라지는 구성'],
+ hero:['주인공의 현실적 목표(빚 청산, 가족 부양 등)를 분명히 한다','능력에는 제한·대가를 하나 둔다','주인공만의 판단 기준(냉정·실리 등)을 일관되게 유지한다'],
+ logline:'10년 뒤 세상이 게이트로 무너지는 걸 본 남자가 고3 여름으로 돌아왔다. 이번엔 첫 게이트가 열리는 장소를 알고 있다.',
+ plan:['능력의 계기·규칙·한계를 정했다','성장 단계(초반·중반·후반)의 무대를 정했다','첫 사이다 시점과 상대를 정했다','보상 주기(몇 화마다 무엇을)를 정했다','최종 목표(최강·복수·세계 구원 등)가 있다'],
+ epcheck:['주인공이 성장하거나 보상을 얻었다','능력을 쓰는 장면이 구체적이다','수치·설정 설명이 과하지 않다','다음 성장·대결을 기대하게 끝난다']},
+{id:'fantasy', name:'정통판타지', c:'#2e8256',
+ def:'독자적인 세계관(마법·종족·국가)을 깊이 있게 쌓으며 모험과 성장, 전쟁을 그리는 장르.',
+ expect:['탄탄하고 일관된 세계관과 마법 체계','긴 호흡의 모험과 동료와의 관계','전략·전쟁·정치 같은 큰 스케일','주인공의 내면 성장과 선택의 무게'],
+ tropes:['마법사','기사','용병','영지물','전쟁','드래곤','엘프·드워프','마탑','검술','왕위 계승','모험 파티','이세계 전이','신화','고대 유적','마왕'],
+ ep1:['세계의 독특함을 보여주는 장면 하나로 시작한다','주인공의 일상과 그것이 깨지는 사건을 보여준다','설정은 주인공이 겪는 만큼만 설명한다','앞으로의 여정·목표를 암시한다','세계의 더 큰 비밀을 살짝 내비친다'],
+ rhythm:['장(arc) 단위로 목표–위기–해결을 묶는다(보통 20~40화)','큰 전투 뒤에는 정비·관계 회차로 숨을 고른다','세계관 정보는 사건이 필요로 할 때 조금씩 공개한다'],
+ avoid:['프롤로그부터 신화·역사 설명이 몇 화씩 이어짐','고유 명사가 한 화에 너무 많이 쏟아짐','웹소설 독자에게는 지나치게 느린 초반 전개','마법 체계가 편의에 따라 바뀜'],
+ hero:['주인공의 출신(종족·계급)이 세계 갈등과 연결되게 한다','동료마다 다른 목적을 줘서 갈등을 만든다','성장의 기준(검술 경지·마법 서클 등)을 명확히 한다'],
+ logline:'마법이 세금으로 거둬지는 왕국, 마력을 한 번도 바친 적 없는 시골 소년의 몸에서 금지된 고대 문자가 빛나기 시작한다.',
+ plan:['마법·힘의 체계와 규칙을 정리했다','주요 국가·세력과 그 갈등을 정했다','주인공의 여정 목표와 최종 적을 정했다','장(arc)별 무대와 목표를 나눴다','고유 명사 목록(인명·지명)을 정리했다'],
+ epcheck:['이야기가 앞으로 나아갔다(설명만 하지 않음)','새 고유 명사는 3개 이하로 소개했다','장면의 공간이 눈에 그려진다','장(arc)의 목표와 연결된다']},
+{id:'murim', name:'무협', c:'#b0452a',
+ def:'강호·문파·무공의 세계에서 은원과 협(俠)을 다루는 장르. 회귀·빙의 무협도 인기.',
+ expect:['무공 성장과 박진감 있는 대결','문파·세가 간의 은원과 권력 다툼','한자어·무협 문체가 주는 특유의 맛','복수·의리 같은 뚜렷한 감정선'],
+ tropes:['회귀','복수','정파·사파','마교','세가','천재','폐급 각성','기연','절대고수','화산·무당 등 문파','검마','독공','표국','빙의 무협','신분 상승'],
+ ep1:['주인공의 원한·결핍을 강하게 각인시킨다(멸문·배신 등)','무공의 경지·세계의 서열을 짧게 감 잡게 한다','첫 대결 또는 위기 장면을 넣는다','회귀·기연 등 반전의 계기를 준다','복수·성장의 목표를 선언하며 끝낸다'],
+ rhythm:['수련 회차와 실전 회차를 번갈아 둔다','기연·깨달음 이후 반드시 그것을 증명하는 대결을 둔다','은원 관계는 장마다 하나씩 정리해 카타르시스를 준다'],
+ avoid:['무공 수련 묘사만 몇 화 이어짐','한자어가 지나쳐 가독성이 떨어짐','대결이 매번 “압도”로만 끝나 긴장감이 없음','경지 체계가 뒤죽박죽'],
+ hero:['주인공의 무공 계열(검·도·권·독)을 분명히 한다','경지 체계를 정리해 성장이 보이게 한다','협(俠)에 대한 주인공만의 기준을 둔다'],
+ logline:'천하제일 검수에게 배신당해 죽은 화산파 막내 제자가 문파가 몰락하기 20년 전, 잡일꾼 시절로 돌아온다.',
+ plan:['무공 경지 체계를 정리했다','주인공의 원한·목표 대상이 정해졌다','주요 문파·세력과 관계도를 그렸다','기연·깨달음의 시점을 배치했다','대결 상대의 단계적 강화를 설계했다'],
+ epcheck:['대결 또는 긴장 장면이 있다','무공 묘사가 동작으로 그려진다','한자어 비중이 읽기 편한 수준이다','은원·목표가 상기된다']},
+{id:'mystery', name:'미스터리·스릴러', c:'#4f6f8f',
+ def:'사건과 비밀, 공포와 긴장을 중심으로 독자가 진실을 쫓게 만드는 장르.',
+ expect:['매 화 새로운 단서나 반전','공정한 추리(단서가 미리 제시됨)','숨 막히는 긴장감과 위협','마지막에 모든 조각이 맞아떨어지는 쾌감'],
+ tropes:['연쇄살인','밀실','타임루프','폐쇄 공간','복수극','형사·탐정','기억상실','괴담·호러','데스게임','사이코패스','신분 위장','오컬트','재판','범죄 조직','반전 정체'],
+ ep1:['첫 문단에서 이상한 일(사건·시체·위협)을 보여준다','주인공이 사건에 엮이는 이유를 만든다','풀어야 할 질문을 독자에게 명확히 던진다','긴장을 끌어올리는 위협 요소를 등장시킨다','새 단서 또는 충격적 사실로 끝낸다'],
+ rhythm:['회차마다 “질문 하나를 풀고, 더 큰 질문 하나를 연다”','중반마다 판을 뒤집는 반전을 둔다','긴장 장면 사이에 짧은 휴식을 두어 다음 긴장을 키운다'],
+ avoid:['단서 없이 갑자기 범인 공개','반전을 위해 인물이 이유 없이 거짓말','사건 정리 설명이 너무 길게 이어짐','위협이 실제로 아무 피해도 주지 않음'],
+ hero:['주인공이 진실을 쫓아야만 하는 개인적 이유를 준다','주인공에게도 숨긴 비밀을 하나 둔다','적(범인)의 동기와 논리를 먼저 설계한다'],
+ logline:'매일 밤 11시 11분, 아파트 단톡방에 다음 날 죽을 주민의 이름이 올라온다. 오늘 올라온 이름은 나다.',
+ plan:['사건의 진실(범인·동기·방법)을 먼저 정했다','단서 목록과 공개 시점을 배치했다','가짜 단서(미스디렉션)를 설계했다','중반 반전 지점을 정했다','결말에서 회수할 복선을 정리했다'],
+ epcheck:['새 단서나 정보가 있다','긴장감을 높이는 위협이 있다','이전 단서와 모순이 없다','풀리지 않은 질문으로 끝난다']},
+{id:'lightnovel', name:'라이트노벨', c:'#c97700',
+ def:'캐릭터의 개성과 대사 중심의 가벼운 문체, 일러스트와 잘 어울리는 이야기. 일상·코미디·학원물이 많다.',
+ expect:['개성 강하고 귀여운 캐릭터','빠른 대사 티키타카와 개그','몰입하기 쉬운 설정(학원·이세계)','캐릭터 간 관계 변화의 소소한 재미'],
+ tropes:['학원물','이세계 전생','하렘','러브코미디','일상물','동아리','소꿉친구','츤데레','쿨데레','게임 세계','마왕·용사','동거','패러디 개그','배틀','슬로우라이프'],
+ ep1:['캐릭터의 개성이 첫 대사부터 드러난다','엉뚱하거나 독특한 상황으로 시작한다','주요 캐릭터 2~3명을 매력적으로 소개한다','작품의 톤(개그·달달·배틀)을 분명히 한다','캐릭터 관계가 변하는 순간으로 끝낸다'],
+ rhythm:['에피소드형 구성(한 회 또는 몇 회 단위로 소사건 해결)이 잘 맞는다','새 캐릭터를 일정 간격으로 투입해 관계를 넓힌다','개그 회차 사이에 감정 회차를 넣어 깊이를 준다'],
+ avoid:['캐릭터 말투가 서로 구분되지 않음','개그를 설명해서 웃음이 죽음','캐릭터 수만 늘고 관계가 깊어지지 않음','지문 없이 대사만 이어져 상황 파악이 어려움'],
+ hero:['캐릭터마다 말투·입버릇을 정한다','외모 특징 한두 개를 반복 노출해 기억에 남긴다','주인공의 독백(속마음 개그)을 활용한다'],
+ logline:'반에서 존재감 제로인 나에게, 학교 최고 인기녀가 “내 게임 길드의 길드장이 되어 달라”고 고백(?)했다.',
+ plan:['주요 캐릭터별 말투·성격·외모 포인트를 정했다','작품의 톤을 한 단어로 정했다(개그·달달 등)','에피소드 단위 구성을 정했다','캐릭터 투입 순서를 정했다','관계 변화의 큰 줄기를 정했다'],
+ epcheck:['캐릭터별 말투가 구분된다','웃음이나 귀여운 포인트가 있다','지문과 대사의 균형이 맞다','캐릭터 관계에 작은 변화가 있다']},
+{id:'bl', name:'BL', c:'#1d8f8b',
+ def:'남성 간의 사랑을 다루는 로맨스 장르. 관계의 긴장, 감정의 깊이, 캐릭터 조합이 핵심.',
+ expect:['공·수 캐릭터 조합의 매력(키워드 조합)','관계의 긴장과 감정 폭발의 순간','캐릭터 간 서사(과거·인연)의 깊이','독자가 기대하는 키워드를 정확히 충족'],
+ tropes:['오메가버스','캠퍼스','오피스','재회물','혐관','계약관계','연하공','다정공','집착공','후회공','짝사랑','소꿉친구','가이드버스','판타지 BL','아이돌'],
+ ep1:['두 주인공의 첫 만남(또는 재회)을 인상적으로 그린다','관계의 긴장(신분·과거·감정)을 분명히 한다','두 캐릭터의 키워드(성격 조합)가 드러나게 한다','세계관(오메가버스 등)의 규칙을 필요한 만큼만 보여준다','관계가 움직이기 시작하는 순간으로 끝낸다'],
+ rhythm:['감정의 밀고 당기기를 몇 화 단위로 순환시킨다','관계 진전(고백·첫 키스 등)의 시점을 의도적으로 배치한다','외부 사건은 두 사람의 관계를 흔드는 용도로 쓴다'],
+ avoid:['작품 소개의 키워드와 실제 캐릭터가 다름','감정선 없이 사건만 진행','두 주인공 중 한쪽의 내면이 전혀 보이지 않음','세계관 규칙이 일관되지 않음'],
+ hero:['공·수의 성격 키워드를 각각 3개씩 정한다','둘 사이의 결정적 과거 또는 비밀을 하나 둔다','감정 표현 방식의 차이로 갈등을 만든다'],
+ logline:'7년 전 말없이 사라진 첫사랑이 우리 회사 신임 팀장으로 돌아왔다. 그리고 첫 출근 날, 나를 보며 웃었다.',
+ plan:['두 주인공의 키워드 조합을 정했다','둘의 과거·인연 서사가 있다','관계 진전의 단계별 시점을 배치했다','세계관 규칙(해당 시)을 정리했다','작품 소개 키워드와 실제 전개가 일치한다'],
+ epcheck:['두 주인공의 감정선이 진전됐다','키워드 매력이 드러나는 장면이 있다','양쪽 인물의 감정이 짐작된다','관계에 긴장을 남기고 끝난다']}
+];
+
+const COMMON = [
+ {t:'분량', d:'한 화 분량은 플랫폼마다 다르지만 공백 포함 약 5,000자 안팎이 흔한 기준입니다. 연재처 규정을 꼭 확인하세요.'},
+ {t:'절단(엔딩 훅)', d:'회차 마지막은 질문·위기·반전에서 끊어 다음 화를 누르게 만듭니다. 해결 직전에서 끊는 것이 기본.'},
+ {t:'모바일 가독성', d:'대부분 휴대폰으로 읽습니다. 문단은 1~3문장으로 짧게, 대사는 줄을 바꿔 쓰세요.'},
+ {t:'첫 화 3문단', d:'독자는 첫 화면에서 계속 읽을지 정합니다. 설명보다 사건·대사·이상한 상황으로 시작하세요.'},
+ {t:'연독률', d:'1화를 읽은 독자가 다음 화를 계속 읽는 비율. 초반 10화의 연독률이 작품의 생존을 좌우합니다.'},
+ {t:'연재 주기', d:'정해진 요일·시간에 꾸준히 올리는 것이 신뢰를 만듭니다. 비축분(미리 써둔 회차)을 확보한 뒤 시작하세요.'},
+ {t:'제목과 소개글', d:'제목·소개글에 장르 키워드와 핵심 설정이 드러나야 원하는 독자가 찾아옵니다.'},
+ {t:'사이다와 고구마', d:'답답한 전개(고구마)는 짧게, 해소(사이다)는 확실하게. 고구마가 길어지면 이탈이 늘어납니다.'}
+];
+
+const HOOKS = {
+ flip:{n:'역전 선언형', d:'1화에서 주인공이 관계나 처지를 뒤집는 선택을 한다. “당하던 쪽이 판을 뒤집는다”는 기대가 생긴다.', q:'내 주인공이 1화에서 내리는 “판을 뒤집는 선택”은 무엇인가?'},
+ info:{n:'정보 우위형', d:'주인공만 미래·결말·원작을 안다. 독자는 “아는 사람이 어떻게 이용하나”를 보는 쾌감으로 읽는다.', q:'주인공만 아는 정보는 무엇이고, 그 정보가 틀어질 위험은 무엇인가?'},
+ system:{n:'시스템·규칙형', d:'상태창·퀘스트·괴담 수칙처럼 눈에 보이는 규칙이 있다. 독자가 규칙을 함께 계산하며 몰입한다.', q:'내 세계의 규칙을 한 문장으로 말할 수 있는가? 규칙을 어기면 무슨 일이 생기는가?'},
+ deadline:{n:'생존 기한형', d:'“못 하면 죽는다” 같은 기한과 대가가 걸려 있다. 매 화 긴장이 자동으로 유지된다.', q:'주인공에게 걸린 기한과 실패의 대가는 무엇인가?'},
+ bottom:{n:'바닥에서 시작형', d:'가장 약하거나 멸시받는 위치에서 출발한다. 올라갈 높이가 클수록 성장의 쾌감도 크다.', q:'주인공의 출발점은 얼마나 낮은가? 독자가 그 처지에 공감할 장면이 있는가?'},
+ gap:{n:'갭 캐릭터형', d:'겉모습과 속이 다른 인물. 차이가 드러날 때마다 웃음이나 설렘이 생긴다.', q:'내 주인공(또는 상대역)의 겉과 속은 어떻게 다른가?'},
+ secret:{n:'정체 숨기기형', d:'누군가 정체나 비밀을 숨기고 있다. 들킬 듯 말 듯한 장면이 매 화 긴장을 만든다.', q:'누가 무엇을 숨기고, 들키면 무엇을 잃는가?'},
+ revenge:{n:'복수·회귀형', d:'억울하게 당한 과거가 있고 되갚을 기회가 생긴다. 목표가 선명해 독자가 응원하기 쉽다.', q:'주인공이 되갚아야 할 대상과 이유가 1화 안에 선명한가?'},
+ rival:{n:'혐관·대립형', d:'서로 싫어하거나 정반대인 두 사람이 엮인다. 부딪힐수록 관계 변화가 기대된다.', q:'두 인물은 어떤 가치관에서 정반대인가? 어쩔 수 없이 엮이는 이유는?'},
+ build:{n:'재건·경영형', d:'몰락한 문파·영지·회사·나라를 일으킨다. 하나씩 쌓이는 성취가 꾸준한 보상이 된다.', q:'주인공이 키워 갈 공동체는 무엇이고, 지금 얼마나 무너져 있는가?'},
+ meta:{n:'메타·독자 동일시형', d:'주인공이 독자·게이머·작가처럼 “이야기를 아는 사람”이다. 읽는 사람이 자신을 겹쳐 본다.', q:'독자가 주인공에게 자신을 겹쳐 볼 지점이 있는가?'},
+ loop:{n:'반복·루프형', d:'실패하거나 죽으면 특정 시점으로 되돌아간다. 매 반복이 퍼즐이 되고, 주인공만 기억을 쌓는다.', q:'되돌아가는 조건과 지점은 무엇이고, 반복될수록 주인공은 무엇을 잃는가?'},
+ save:{n:'구원 목표형', d:'소중한 사람을 살리거나 지키는 것이 목표다. 독자가 주인공과 같은 마음으로 결과를 응원한다.', q:'주인공이 구하려는 사람은 누구이고, 왜 그 사람이어야 하는가?'}
+};
+
+const EXAMPLES = [
+{id:'kimbiseo', t:'김비서가 왜 그럴까', a:'정경윤', g:'romance', h:['flip','gap'],
+ set:'자기애가 넘치는 완벽주의 부회장과, 9년 동안 그를 완벽하게 보좌해 온 비서. 어느 날 비서가 갑자기 퇴사를 선언한다.',
+ q:'완벽했던 비서는 왜 그만두려 할까? 그리고 그녀 없이는 아무것도 못 하는 부회장은 어떻게 붙잡을까?',
+ pts:[['관계의 “끝”에서 시작','보통 로맨스는 만남에서 시작하지만, 이 작품은 9년 된 관계가 끝나려는 순간에서 출발한다. 이미 쌓인 관계가 있으니 설명 없이 바로 감정 싸움으로 들어간다.'],
+  ['주도권 역전','늘 맞춰 주던 비서가 “그만두겠다”고 말하는 순간, 권력 관계가 뒤집힌다. 갑(부회장)이 을을 붙잡아야 하는 구도가 웃음과 설렘을 함께 만든다.'],
+  ['나르시시스트 남주의 갭','과장된 자기애가 코미디가 되고, 그 뒤에 숨은 진심과 과거가 드러날 때 반전 매력이 생긴다.'],
+  ['숨겨진 과거 인연','두 사람 사이의 과거 사연이 떡밥으로 깔려 있어, 로코 아래에 “진짜 이유”를 궁금하게 하는 장치가 있다.']],
+ learn:['이미 관계가 있는 두 사람이라면 “관계가 끝나려는 순간”에서 1화를 시작해 보기','갑을 관계를 한 번의 선언으로 뒤집기','코믹한 겉모습 아래 진지한 과거 하나를 숨겨 두기']},
+{id:'saenae', t:'사내맞선', a:'해화', g:'romance', h:['secret','gap'],
+ set:'친구 대신 맞선 자리에 나가 일부러 차이려고 했던 주인공. 그런데 맞선 상대가 하필 자기 회사의 사장이었다.',
+ q:'회사에서 정체를 들키지 않고 버틸 수 있을까?',
+ pts:[['정체 숨기기 이중생활','맞선 자리의 “가짜 나”와 회사의 “진짜 나”가 같은 사람이라는 비밀이 매 장면 긴장과 웃음을 만든다.'],
+  ['일부러 차이려는 엉뚱한 목표','보통은 잘 보이려 하는데 반대로 “미움받기”가 목표라, 첫 만남부터 예측을 벗어난다.'],
+  ['한 공간에 갇힌 구도','같은 회사라 피할 수 없다. 들킬 위기가 자연스럽게 반복된다.']],
+ learn:['주인공이 지켜야 할 비밀 하나와, 그 비밀을 아는 사람·모르는 사람을 나눠 보기','주인공의 목표를 장르의 기본 기대와 반대로 설정해 보기']},
+{id:'remarried', t:'재혼 황후', a:'알파타르트', g:'rofan', h:['flip','revenge'],
+ set:'흠잡을 데 없는 황후. 황제가 다른 여인을 곁에 두고 결국 이혼을 요구하자, 황후는 이혼을 받아들이면서 동시에 재혼 승인을 요청한다.',
+ q:'버림받은 황후가 어떻게 품위 있게 판을 뒤집을까? 재혼 상대는 누구일까?',
+ pts:[['이혼을 “끝”이 아니라 “반격”으로','피해자가 될 순간에 재혼 승인을 요청하는 한 수로 주도권을 가져온다. 이 반전이 제목에 그대로 들어 있어 독자가 클릭한 이유를 정확히 충족한다.'],
+  ['품위 있는 사이다','소리치거나 복수극을 벌이지 않고, 냉정하고 우아하게 대응한다. 감정을 절제할수록 통쾌함이 커진다.'],
+  ['쌓아 올린 고구마','이혼까지 가는 과정의 답답함을 충분히 쌓아, 반격 순간의 카타르시스를 키운다.']],
+ learn:['제목에 작품의 가장 큰 반전·약속을 담아 보기','당하는 장면은 짧고 굵게, 반격은 우아하고 확실하게']},
+{id:'oak', t:'상수리나무 아래', a:'김수지', g:'rofan', h:['bottom','gap'],
+ set:'말을 더듬는다는 이유로 아버지에게 멸시받던 공녀. 결혼 첫날밤 원정을 떠났던 남편이 3년 만에 돌아온다.',
+ q:'거의 모르는 남편과 시작하는 결혼 생활, 그녀는 자신을 되찾을 수 있을까?',
+ pts:[['깊은 결핍을 가진 여주','말더듬과 학대받은 과거라는 구체적 결핍이 있어, 작은 용기 하나하나가 큰 성장으로 느껴진다.'],
+  ['헌신적인 남주','거칠어 보이지만 여주에게만 헌신하는 남주가 결핍을 채워 주는 구조. 독자가 바라는 “나를 알아봐 주는 사람”을 충족한다.'],
+  ['생활감 있는 세계','성, 영지 살림, 전쟁 같은 중세풍 디테일이 촘촘해 세계에 머무르는 즐거움이 있다.']],
+ learn:['주인공의 결핍을 “평범하게 착함”이 아니라 구체적인 상처로 만들기','상대역이 결핍을 어떻게 채우는지 장면으로 설계하기']},
+{id:'orv', t:'전지적 독자 시점', a:'싱숑', g:'hyunpan', h:['meta','info','system'],
+ set:'10년 넘게 연재된 소설을 끝까지 읽은 유일한 독자. 소설이 완결되던 날, 소설 속 세계가 현실이 된다.',
+ q:'결말을 아는 단 한 사람은 이 세계에서 어떻게 살아남을까?',
+ pts:[['독자가 곧 주인공','주인공이 “소설을 읽은 독자”라는 설정 자체가 웹소설 독자의 경험과 겹친다. 읽는 사람이 바로 자신을 대입한다.'],
+  ['정보 우위와 그 균열','줄거리를 알고 있어 유리하지만, 주인공이 개입할수록 전개가 바뀌어 지식이 점점 통하지 않게 된다. 이 균열이 긴장을 유지한다.'],
+  ['시나리오·성좌 시스템','미션처럼 주어지는 시나리오와 그것을 지켜보는 존재들이라는 규칙이 매 장 새로운 퀘스트를 만든다.'],
+  ['원작 주인공과의 관계','주인공이 원작의 진짜 주인공을 이끌고 이용하는 구도가 독특한 관계 긴장을 만든다.']],
+ learn:['주인공의 지식이 점점 틀어지는 장치를 미리 설계하기','독자가 “나라도 그랬을 것”이라 느끼는 평범한 출발점 주기']},
+{id:'sololv', t:'나 혼자만 레벨업', a:'추공', g:'hyunpan', h:['bottom','system'],
+ set:'헌터 중 가장 약한 E급 헌터. 죽을 뻔한 던전에서 살아 돌아온 뒤, 혼자만 레벨업하는 시스템을 얻는다.',
+ q:'인류 최약체가 어디까지 강해질 수 있을까? 왜 나만 이 능력을 얻었을까?',
+ pts:[['최저점에서 출발하는 성장','“인류 최약체”라는 바닥에서 시작해 성장 폭이 극대화된다. 강해질수록 이전과의 대비가 쾌감이 된다.'],
+  ['눈에 보이는 보상','레벨·스탯·퀘스트 보상이 수치로 보여, 매 화 무엇을 얻었는지 독자가 즉시 느낀다.'],
+  ['“왜 나만?”이라는 미스터리','능력의 정체에 대한 질문이 성장물 아래에서 장기 떡밥으로 작동한다.'],
+  ['압도적 장면 연출','강해진 뒤 무시하던 이들을 압도하는 장면이 확실한 사이다를 준다.']],
+ learn:['주인공의 출발점을 장르 안에서 가장 낮은 곳에 두기','능력에 “왜 하필 주인공인가”라는 비밀 하나 붙이기']},
+{id:'chaebol', t:'재벌집 막내아들', a:'산경', g:'hyunpan', h:['revenge','info'],
+ set:'재벌 그룹 오너 일가의 뒤처리를 하던 직원이 배신당해 죽는다. 눈을 뜨니 과거, 그 재벌가의 막내 손자가 되어 있다.',
+ q:'미래를 아는 막내 손자는 자신을 죽인 재벌가를 손에 넣을 수 있을까?',
+ pts:[['복수 대상이 곧 가족','자신을 버린 집안의 일원이 되어 안에서부터 차지한다는 아이러니가 강력한 동기를 만든다.'],
+  ['실제 경제사를 활용한 정보 우위','독자도 아는 실제 경제 사건을 미래 지식으로 활용해, 투자 성공 장면에 현실감과 쾌감이 함께 있다.'],
+  ['권력 게임','상속을 둘러싼 가족 간 수 싸움이 매 장 새로운 갈등을 만든다.']],
+ learn:['복수 대상과 주인공을 가까운 관계로 엮어 갈등을 키우기','독자도 아는 현실 정보를 미래 지식으로 쓰기']},
+{id:'debut', t:'데뷔 못 하면 죽는 병 걸림', a:'백덕수', g:'hyunpan', h:['deadline','system','gap'],
+ set:'취업 준비생이던 주인공이 낯선 몸으로 눈을 뜨고, 상태창에 “데뷔하지 못하면 사망”이라는 상태 이상이 떠 있다.',
+ q:'아이돌에 관심도 없던 사람이 살기 위해 데뷔할 수 있을까?',
+ pts:[['제목이 곧 생존 기한','제목만 읽어도 목표와 대가가 이해된다. 매 무대가 생사가 걸린 미션이 된다.'],
+  ['냉소적인 주인공과 아이돌 세계의 갭','아이돌에 관심 없는 현실적인 주인공이 화려한 세계에 던져져, 속마음과 겉모습의 차이가 웃음을 준다.'],
+  ['그룹 멤버들의 케미','오디션과 데뷔 과정에서 모인 멤버들의 관계가 장기 연재의 동력이 된다.']],
+ learn:['목표와 실패의 대가를 제목 하나로 말할 수 있게 다듬기','주인공을 그 세계와 정반대 성향으로 설정해 보기']},
+{id:'hwasan', t:'화산귀환', a:'비가', g:'murim', h:['build','gap','revenge'],
+ set:'천하삼대검수로 불리던 화산파의 고수가 마교 교주와 싸우다 죽는다. 100년 뒤 아이의 몸으로 깨어나 보니, 화산파는 몰락해 있다.',
+ q:'최강자가 망해 버린 자기 문파를 다시 일으킬 수 있을까?',
+ pts:[['개인 성장이 아니라 문파 재건','주인공은 이미 최강이다. 대신 무너진 문파와 약한 제자들을 키우는 재건 서사로 꾸준한 성취감을 준다.'],
+  ['괴팍한 주인공의 개그','고수다운 품위 대신 성질 급하고 거친 주인공이 제자들을 다그치는 장면이 무협에 코미디를 더한다.'],
+  ['조연들의 성장','제자들이 하나씩 성장하는 과정이 주인공의 성장을 대신하며 다양한 응원 포인트를 만든다.']],
+ learn:['주인공이 이미 강하다면 “주인공이 키우는 대상”을 성장 서사로 삼기','장르의 엄숙함과 반대되는 성격으로 주인공에 개성 주기']},
+{id:'dragonraja', t:'드래곤 라자', a:'이영도', g:'fantasy', h:['bottom'],
+ set:'PC통신 연재로 시작된 한국 판타지의 대표작. 평범한 시골 소년이 영주를 구할 몸값을 마련하려 길을 떠나며 여러 종족과 동료를 만난다.',
+ q:'평범한 소년의 여정 끝에는 무엇이 있을까? 인간이란 무엇일까?',
+ pts:[['친근한 1인칭 화자','유머 섞인 소년의 말투로 서술되어, 낯선 판타지 세계에도 쉽게 들어갈 수 있다.'],
+  ['동료들의 케미','개성 강한 동행자들의 대화와 관계가 긴 여정을 지루하지 않게 만든다.'],
+  ['세계관 속 질문','종족 간 차이를 통해 “인간이란 무엇인가”라는 주제를 던지며 오래 기억에 남는다.']],
+ learn:['세계관이 복잡할수록 화자의 목소리를 친근하게','모험의 목적은 작고 구체적으로, 주제는 크게']},
+{id:'goedam', t:'괴담에 떨어져도 출근을 해야 하는구나', a:'백덕수', g:'mystery', h:['system','deadline'],
+ set:'괴담을 다루는 회사에 들어간 주인공. 수칙을 어기면 위험해지는 괴담 속으로 들어가 살아남으며 “출근”해야 한다.',
+ q:'이 괴담의 수칙 중 무엇이 진짜이고 무엇이 함정일까?',
+ pts:[['규칙 괴담','지켜야 할 수칙 목록이 주어지고, 그중 무엇이 믿을 만한지 독자가 함께 추리한다.'],
+  ['직장인 공감과 공포의 결합','출근, 업무, 회사생활이라는 익숙한 소재를 괴담과 엮어 공포 속에 웃음과 공감이 있다.'],
+  ['에피소드형 구성','괴담 하나하나가 한 편의 사건이라 끊어 읽기 좋고, 그 뒤로 큰 비밀이 이어진다.']],
+ learn:['독자가 함께 풀 수 있는 규칙·단서를 화면에 그대로 보여 주기','공포와 반대되는 일상 소재를 섞어 보기']},
+{id:'slime', t:'전생했더니 슬라임이었던 건에 대하여', a:'후세', g:'lightnovel', h:['bottom','build','meta'],
+ set:'평범한 회사원이 사고로 죽은 뒤, 판타지 세계에서 약한 몬스터인 슬라임으로 다시 태어난다.',
+ q:'가장 약한 몬스터로 태어난 주인공은 이 세계에서 무엇이 될까?',
+ pts:[['의외의 출발점','용사나 귀족이 아니라 약한 몬스터로 전생한다는 설정이 제목만으로 호기심을 끈다.'],
+  ['능력으로 쌓는 성장','먹은 것의 능력을 얻는 식의 규칙으로 하나씩 강해지는 수집의 재미가 있다.'],
+  ['나라 만들기','동료 몬스터를 모아 마을과 나라를 세우는 건설 시뮬레이션의 재미가 장기 연재를 지탱한다.']],
+ learn:['제목에 출발점의 의외성을 그대로 드러내기','성장(개인)과 건설(공동체)을 함께 굴려 보기']},
+{id:'sao', t:'소드 아트 온라인', a:'카와하라 레키', g:'lightnovel', h:['deadline','system'],
+ set:'가상현실 게임에 접속한 플레이어들이 로그아웃할 수 없게 되고, 게임 속 죽음이 현실의 죽음이 된다.',
+ q:'게임을 클리어하기 전까지 살아남을 수 있을까?',
+ pts:[['게임에 목숨을 건다는 규칙','익숙한 게임 문법에 “죽으면 끝”이라는 규칙 하나를 더해 모든 전투에 무게가 생긴다.'],
+  ['명확한 최종 목표','100층을 클리어하면 탈출한다는 단순한 목표가 긴 이야기의 방향을 잡아 준다.'],
+  ['게임 속 관계','갇힌 세계에서 만나는 동료·연인 관계가 액션 사이에 감정선을 만든다.']],
+ learn:['익숙한 설정에 규칙 하나만 바꿔 긴장을 만들기','최종 목표를 숫자나 장소로 명확히 하기']},
+{id:'semantic', t:'시맨틱 에러', a:'저수리', g:'bl', h:['rival','gap'],
+ set:'원칙을 중시하는 공대생이 조별 과제에서 무임승차한 선배의 이름을 빼 버린다. 그 선배는 디자인과의 인기인이었고, 둘의 악연이 시작된다.',
+ q:'정반대인 두 사람은 부딪힐수록 어떻게 변할까?',
+ pts:[['혐관으로 시작','첫 만남이 갈등이라 관계가 움직일 여지가 크다. 미움이 관심으로 바뀌는 과정이 핵심 재미다.'],
+  ['극단적인 성격 대비','규칙밖에 모르는 사람과 자유분방한 사람. 성격 차이 자체가 매 장면의 갈등과 웃음이 된다.'],
+  ['현실적인 대학 생활','조별 과제, 동아리 같은 공감 소재가 관계에 현실감을 더한다.']],
+ learn:['두 인물을 하나의 가치관(원칙 vs 자유 등)에서 정반대로 설계하기','누구나 겪어 본 사소한 갈등으로 첫 만남 만들기']}
+,{id:'marryhusband', t:'내 남편과 결혼해줘', a:'성소작', g:'romance', h:['revenge','loop','flip'],
+ set:'투병 중이던 주인공은 남편과 가장 친한 친구의 배신을 알게 되고 비극적으로 죽는다. 눈을 뜨니 10년 전, 그리고 결심한다. 이번엔 그 남편을 친구에게 넘겨주겠다고.',
+ q:'정해진 운명을 친구에게 떠넘길 수 있을까? 그리고 그 사이에 새로운 사랑은 시작될까?',
+ pts:[['제목이 곧 복수 계획','“내 남편과 결혼해줘”라는 말이 배신자에게 운명을 되돌려 주는 복수 선언이라, 제목만으로 전개가 궁금해진다.'],
+  ['불륜·배신이라는 강한 분노','독자가 함께 분노할 수 있는 배신을 1화에 강하게 보여 줘서, 이후의 반격에 몰입하게 만든다.'],
+  ['복수와 로맨스의 이중 축','복수가 진행되는 동시에 주인공을 돕는 새 인물과의 로맨스가 자라, 사이다와 설렘을 함께 준다.']],
+ learn:['복수 계획을 한 문장으로 만들어 제목에 담아 보기','분노 장면은 1화에 몰아서 강하게, 반격은 단계적으로']},
+{id:'redsleeve', t:'옷소매 붉은 끝동', a:'강미강', g:'romance', h:['rival','gap'],
+ set:'실존 인물인 정조와 궁녀 성덕임의 이야기를 바탕으로 한 궁중 로맨스. 왕의 마음을 얻었지만, 궁녀는 자기 삶을 지키고 싶어 한다.',
+ q:'왕의 사랑을 받는 것이 행복일까? 그녀는 무엇을 선택할까?',
+ pts:[['사랑을 거절하는 여주','왕의 승은을 바라는 것이 아니라 자기 삶을 원하는 여주라, 흔한 궁중 신데렐라 구도를 뒤집는다.'],
+  ['역사가 정한 결말','실존 인물이라 독자가 결말의 일부를 알고 있다. 그래서 “어떻게 그렇게 되었나”와 감정의 무게에 집중하게 된다.'],
+  ['궁중 생활의 디테일','궁녀들의 일과 우정, 궁 안의 규칙이 생생해 로맨스 밖에서도 읽는 재미가 있다.']],
+ learn:['장르의 기본 소원(신분 상승 등)을 주인공이 거부하게 해 보기','결말이 알려진 이야기라면 “과정과 감정”에 힘 싣기']},
+{id:'tomorrow', t:'내일의 으뜸', a:'김빵', g:'romance', h:['save','info'],
+ set:'드라마 「선재 업고 튀어」의 원작 웹소설. 좋아하던 스타가 세상을 떠나자, 팬인 주인공이 과거로 돌아가 그를 살리려 한다.',
+ q:'과거로 돌아간 팬은 그의 비극을 막을 수 있을까?',
+ pts:[['팬심이라는 공감 동기','“좋아하는 사람을 지키고 싶다”는 팬의 마음은 많은 독자가 아는 감정이라 즉시 몰입된다.'],
+  ['미래를 아는 구원자','비극의 결말을 아는 주인공이 과거를 바꾸려 하며, 바뀔 듯 말 듯한 운명이 긴장을 만든다.'],
+  ['쌍방 구원','주인공이 그를 구하려 하는 동안 그도 주인공을 구하고 있었다는 구조가 감정을 깊게 만든다.']],
+ learn:['독자가 일상에서 느끼는 감정(팬심, 후회)을 동기로 삼기','한쪽만 구하는 구도보다 서로를 구하는 구도로 설계하기']},
+{id:'onlydaughter', t:'황제의 외동딸', a:'윤슬', g:'rofan', h:['deadline','gap'],
+ set:'현대인이 죽은 뒤 폭군으로 악명 높은 황제의 갓난 딸로 다시 태어난다. 살아남으려면 아빠의 마음에 들어야 한다.',
+ q:'아기가 폭군 아빠의 마음을 얻어 살아남을 수 있을까?',
+ pts:[['아기 시점의 생존극','말도 제대로 못 하는 아기가 폭군의 눈치를 보며 살아남는 설정이 귀여움과 긴장을 동시에 만든다.'],
+  ['어른의 속마음과 아기 겉모습의 갭','속은 현대 성인인데 겉은 아기라, 속마음 독백이 개그 포인트가 된다.'],
+  ['폭군의 변화','냉혹한 아버지가 딸에게 조금씩 마음을 여는 과정이 가족 서사의 감동을 준다.']],
+ learn:['주인공을 가장 무력한 처지(아기, 하인 등)에 두고 생존 목표 주기','무서운 인물이 주인공에게만 조금씩 변하는 과정 설계하기']},
+{id:'villainess', t:'악역의 엔딩은 죽음뿐', a:'권겨을', g:'rofan', h:['system','deadline','meta'],
+ set:'하던 게임 속 악역 영애로 빙의했다. 어떤 엔딩이든 이 캐릭터는 죽는다. 살 길은 남자 주인공들의 호감도를 올려 엔딩을 보는 것뿐.',
+ q:'모든 루트가 죽음인 악역이 어떻게 살아남을까?',
+ pts:[['머리 위의 호감도 수치','캐릭터 머리 위에 보이는 호감도가 대화 하나하나를 게임처럼 긴장되게 만든다. 숫자가 오르고 내릴 때마다 독자도 반응한다.'],
+  ['제목이 곧 생존 조건','“엔딩은 죽음뿐”이라는 제목이 처음부터 위기를 선언해 긴장을 깐다.'],
+  ['게임 공략과 로맨스의 결합','살기 위한 공략이 진짜 감정으로 바뀌어 가는 과정이 로맨스의 핵심이 된다.']],
+ learn:['관계 변화를 눈에 보이는 장치(수치, 표식)로 표현해 보기','“살기 위한 연기”가 진심이 되는 과정을 설계하기']},
+{id:'trauma', t:'중증외상센터: 골든 아워', a:'한산이가', g:'hyunpan', h:['build','gap'],
+ set:'천재 외상외과 전문의가 무너져 가는 대학병원 중증외상센터에 부임한다. 사람도 돈도 없는 곳에서 환자를 살려야 한다.',
+ q:'아무도 지원하지 않는 외상센터를 천재 의사가 살려 낼 수 있을까?',
+ pts:[['생명이 걸린 즉각적 긴장','매 에피소드 환자의 생사가 걸려 있어 사건 하나하나가 강한 긴장을 준다.'],
+  ['괴짜 천재의 사이다','실력은 압도적이지만 성격은 거침없는 주인공이 관료주의를 깨부수는 장면이 통쾌하다.'],
+  ['팀을 키우는 재건 서사','무너진 센터와 제자를 키워 가는 과정이 전문직물에 성장의 재미를 더한다.']],
+ learn:['전문 지식은 “생사가 걸린 장면” 안에서 보여 주기','천재 주인공이라면 성장 대상을 팀·조직으로 옮기기']},
+{id:'moonsculptor', t:'달빛 조각사', a:'남희성', g:'fantasy', h:['bottom','gap'],
+ set:'가난한 주인공이 돈을 벌기 위해 가상현실 게임을 시작한다. 그가 고른 직업은 모두가 꺼리는 비인기 직업, 조각사였다.',
+ q:'아무도 안 하는 직업으로 게임 속 최고가 될 수 있을까?',
+ pts:[['돈이라는 현실적 동기','명예나 모험이 아니라 생계를 위해 게임을 한다는 동기가 독자에게 공감과 웃음을 준다.'],
+  ['비인기 직업의 재발견','약해 보이는 조각사가 예상 못 한 방식으로 강해지며 “숨은 가치 발견”의 재미를 준다.'],
+  ['짠돌이 주인공의 개그','악착같고 계산적인 성격이 긴 연재 내내 코미디의 원동력이 된다.']],
+ learn:['주인공의 동기를 거창한 사명 대신 생활 밀착형으로 설정해 보기','모두가 무시하는 능력·직업을 주인공에게 주기']},
+{id:'tearbird', t:'눈물을 마시는 새', a:'이영도', g:'fantasy', h:['rival'],
+ set:'인간, 레콘, 도깨비, 나가. 생태와 문화가 완전히 다른 네 종족이 사는 세계에서, 서로 다른 종족의 일행이 함께 여행을 떠난다.',
+ q:'서로를 이해할 수 없는 종족들이 함께 길을 갈 수 있을까?',
+ pts:[['완전히 새로운 종족 설정','익숙한 엘프·드워프 대신 생태부터 다른 종족을 만들어, 세계 자체가 발견의 즐거움이 된다.'],
+  ['다른 존재들이 한 팀이 되는 구도','종족이 달라 생기는 오해와 갈등이 동행 서사의 긴장을 만든다.'],
+  ['세계의 비밀','종족들의 기원과 세계의 진실이 천천히 드러나며 장편을 끝까지 읽게 한다.']],
+ learn:['기존 판타지 종족을 그대로 쓰지 말고 “생태 규칙” 하나부터 새로 만들어 보기','일행의 목적을 서로 다르게 줘서 갈등 만들기']},
+{id:'swordfamily', t:'검술명가 막내아들', a:'황제펭귄', g:'fantasy', h:['revenge','bottom'],
+ set:'최고의 검술 가문에서 재능이 없다며 버림받은 막내. 비참한 삶 끝에 죽음을 맞은 그가 어린 시절로 돌아온다.',
+ q:'버림받았던 막내가 이번에는 가문의 정점에 설 수 있을까?',
+ pts:[['가문이라는 무대','같은 집안 형제들과의 경쟁 구도가 성장마다 확실한 비교 대상을 만든다.'],
+  ['무시에서 인정으로','재능 없다고 무시받던 과거 때문에, 실력을 보여 줄 때마다 사이다가 커진다.'],
+  ['회귀 전 경험의 활용','첫 삶에서 쌓은 경험이 두 번째 삶의 무기가 되어 성장이 빠르고 납득된다.']],
+ learn:['주인공을 무시하는 집단(가문, 학교)을 성장의 비교 대상으로 쓰기','회귀 전 삶에서 얻은 것을 하나 정해 두기']},
+{id:'madmaniac', t:'광마회귀', a:'유진성', g:'murim', h:['revenge','gap'],
+ set:'미친 마두로 불리던 사내가 죽은 뒤, 아무 힘도 없던 젊은 시절로 돌아온다. 객잔에서 일하던 그때부터 다시 시작한다.',
+ q:'광인이 된 과거를 아는 그는 이번 생을 어떻게 살아갈까?',
+ pts:[['광기 어린 주인공의 화법','거침없고 예측 불가능한 말과 행동이 무협에 독특한 개그와 긴장을 준다.'],
+  ['밑바닥 출발','객잔 일꾼이라는 낮은 위치에서 다시 시작해, 강호의 높은 자리와의 대비가 크다.'],
+  ['인연을 다시 맺는 재미','과거에 엇갈렸던 인물들을 다시 만나 관계를 바꾸는 장면들이 회귀의 감정을 살린다.']],
+ learn:['주인공의 말투 하나로 작품의 색을 만들기','회귀 전 인연을 어떻게 바꿀지 목록으로 정리해 두기']},
+{id:'nanomachine', t:'나노마신', a:'한중월야', g:'murim', h:['bottom','system'],
+ set:'마교에서 천대받는 서자. 죽을 위기에 처한 그에게 먼 미래의 후손이 찾아와 몸에 나노머신을 넣어 준다.',
+ q:'미래 기술을 얻은 서자는 마교의 정점에 오를 수 있을까?',
+ pts:[['무협과 SF의 결합','무공의 세계에 나노머신이라는 미래 기술이 들어와, 익숙한 장르에 신선함을 준다.'],
+  ['서자라는 약점','후계 다툼에서 가장 불리한 처지라 올라갈 높이가 크다.'],
+  ['기계적 분석의 쾌감','나노머신이 무공을 분석하고 돕는 장면이 시스템물의 보상감을 무협 안에서 준다.']],
+ learn:['장르에 이질적인 요소 하나를 섞어 보기(무협+SF 등)','시스템의 보상감을 세계관에 맞는 형태로 바꿔 넣기']},
+{id:'killermall', t:'살인자의 쇼핑몰', a:'강지영', g:'mystery', h:['secret','deadline'],
+ set:'드라마 「킬러들의 쇼핑몰」의 원작 소설. 갑자기 세상을 떠난 삼촌이 운영하던 쇼핑몰을 물려받은 주인공에게 정체 모를 습격이 시작된다.',
+ q:'삼촌은 대체 무엇을 팔았고, 왜 사람들이 나를 노리는가?',
+ pts:[['평범한 물건 뒤의 비밀','쇼핑몰이라는 일상적인 공간이 사실 위험한 것을 거래하는 곳이라는 반전이 호기심을 끈다.'],
+  ['쫓기는 주인공','이유도 모른 채 공격받는 상황이 진실을 알아내야만 하는 강한 동기를 준다.'],
+  ['조금씩 드러나는 과거','삼촌의 과거가 단서처럼 하나씩 풀려, 액션과 미스터리를 함께 끌고 간다.']],
+ learn:['아주 평범한 공간·직업 뒤에 위험한 비밀을 숨겨 보기','주인공이 진실을 몰라도 위협은 먼저 닥치게 하기']},
+{id:'rezero', t:'Re:제로부터 시작하는 이세계 생활', a:'나가츠키 탓페이', g:'lightnovel', h:['loop','deadline','save'],
+ set:'평범한 청년이 갑자기 이세계로 소환된다. 그가 얻은 능력은 죽으면 특정 시점으로 되돌아가는 것. 그리고 그 사실을 누구에게도 말할 수 없다.',
+ q:'죽음을 반복하며 소중한 사람들을 구할 수 있을까?',
+ pts:[['사망 회귀라는 잔인한 능력','강해지는 능력이 아니라 고통을 반복해 기억하는 능력이라, 이세계물의 흔한 쾌감을 뒤집는다.'],
+  ['말할 수 없는 비밀','능력을 누구에게도 밝힐 수 없어 주인공이 고립되고, 그 고독이 감정적 깊이를 만든다.'],
+  ['루프마다 풀리는 퍼즐','같은 사건을 반복하며 단서를 모아 비극을 막는 구조가 미스터리처럼 읽힌다.']],
+ learn:['능력에 반드시 대가(고통, 고립)를 붙이기','반복 구조라면 매 반복마다 새로 알게 되는 정보를 설계하기']},
+{id:'konosuba', t:'이 멋진 세계에 축복을!', a:'아카츠키 나츠메', g:'lightnovel', h:['gap','bottom'],
+ set:'어이없는 죽음을 맞은 은둔형 청년이 이세계로 전생한다. 그런데 함께하게 된 동료들은 하나같이 쓸모가 없다.',
+ q:'이 엉망인 파티로 마왕을 물리칠 수 있을까?',
+ pts:[['이세계물 공식 비틀기','강한 능력과 멋진 동료 대신 문제투성이 파티를 줘서, 장르의 기대를 웃음으로 뒤집는다.'],
+  ['캐릭터별 확실한 결점','동료마다 극단적인 결점(허세, 폭주, 이상한 취향)이 있어 등장만으로 개그가 만들어진다.'],
+  ['현실적인 주인공의 태클','속물적이고 현실적인 주인공의 반응이 독자 대신 상황에 태클을 건다.']],
+ learn:['장르의 “당연한 설정” 하나를 반대로 비틀어 보기','캐릭터마다 결점을 한 줄로 말할 수 있게 만들기']},
+{id:'mushoku', t:'무직전생', a:'리후진나 마고노테', g:'lightnovel', h:['bottom','loop'],
+ set:'인생을 허비한 30대 백수가 사고로 죽은 뒤 이세계에서 아기로 다시 태어난다. 이번 생은 후회 없이 살겠다고 다짐한다.',
+ q:'인생을 망친 사람이 두 번째 삶에서는 달라질 수 있을까?',
+ pts:[['후회라는 보편적 감정','“다시 산다면 제대로 살겠다”는 소망은 많은 독자가 공감하는 동기다.'],
+  ['아기부터 차근차근 성장','태어날 때부터 성장 과정을 따라가 주인공의 변화가 납득된다.'],
+  ['전생의 트라우마','지난 삶의 상처가 새 삶에서도 발목을 잡으며 단순한 성공담이 아닌 인간적 성장 이야기가 된다.']],
+ learn:['주인공의 후회를 구체적으로 설정하고 새 삶의 목표와 연결하기','과거의 상처가 새 삶에서 다시 시험받는 장면 만들기']},
+{id:'mdzs', t:'마도조사', a:'묵향동후', g:'bl', h:['secret','revenge'],
+ set:'중국 단미(BL) 소설. 악명 높은 마도의 시조로 불리다 죽은 주인공이 13년 뒤 남의 몸으로 되살아나고, 과거의 인연과 다시 마주한다.',
+ q:'13년 전 그날 무슨 일이 있었고, 그를 기다린 사람은 누구였을까?',
+ pts:[['죽음 이후의 귀환','이미 죽은 악명 높은 인물이 다른 사람의 몸으로 돌아온다는 설정이 정체 숨기기의 긴장을 만든다.'],
+  ['과거와 현재의 교차','현재의 사건을 풀어 가며 과거 회상이 끼어들어, 두 사람의 서사와 진실이 함께 드러난다.'],
+  ['기다린 사람','긴 세월 동안 주인공을 기억하고 기다린 상대역의 감정이 드러날 때 큰 감동을 준다.']],
+ learn:['현재 사건과 과거 회상을 교차해 관계의 진실을 천천히 밝히기','상대역의 마음을 늦게, 하지만 확실하게 드러내기']},
+{id:'tgcf', t:'천관사복', a:'묵향동후', g:'bl', h:['bottom','gap'],
+ set:'중국 단미(BL) 소설. 두 번이나 신의 자리에서 떨어져 웃음거리가 된 신이 세 번째로 하늘에 오르고, 정체를 알 수 없는 귀신 왕과 얽힌다.',
+ q:'모두가 비웃는 신과 모두가 두려워하는 귀신 왕, 둘은 어떤 사이일까?',
+ pts:[['몰락한 신이라는 출발','신이지만 가장 초라한 처지에서 시작해, 그가 지켜 온 신념이 드러날 때 감동이 크다.'],
+  ['두려운 존재의 헌신','무시무시한 귀신 왕이 주인공에게만 다정한 갭이 강한 설렘을 만든다.'],
+  ['긴 세월의 인연','과거의 숨은 인연이 조금씩 드러나 관계 전체를 다시 보게 만든다.']],
+ learn:['주인공이 바닥에 있어도 지키는 신념 하나를 설정하기','상대역의 정체와 과거 인연을 단계적으로 공개하기']}
+];
+
+const SERIAL = {
+ habit:[
+  ['비축분부터 쌓기','연재 시작 전에 최소 10~20화를 미리 써 두세요. 아프거나 바쁜 날에도 연재가 끊기지 않고, 퇴고할 여유가 생깁니다.','비축분이 5화 아래로 떨어지면 경고 신호. 주기를 몰래 줄이지 말고 미리 공지하세요.'],
+  ['하루 분량을 작게 고정','매일 한 화를 다 쓰기 어렵다면 하루 2,000~3,000자처럼 작게 정해 두세요. 기분이 아니라 정해진 시간과 장소에서 씁니다.','“오늘 쓸 분량”을 채우면 멈춰도 됩니다. 매일 조금이 몰아 쓰기보다 오래갑니다.'],
+  ['초고와 퇴고 나누기','초고는 멈추지 말고 끝까지 쓰고, 고치기는 다음 날에 하세요. 쓰면서 고치면 속도가 크게 떨어집니다.','막히는 부분은 [나중에]라고 표시하고 넘어가세요.'],
+  ['다음 장면 한 줄 남기기','그날 작업을 끝낼 때 다음 장면을 한 줄 메모해 두면, 다음 날 빈 화면 앞에서 멈추는 시간이 줄어듭니다.','문장 중간에서 멈추는 것도 방법입니다. 이어 쓰기가 쉬워집니다.'],
+  ['내 속도에 맞는 주기','주 5회 연재가 흔하지만, 중요한 것은 횟수보다 약속을 지키는 것입니다. 정한 요일·시간은 바꾸지 마세요.','아래 연재 관리에서 요일을 정하면 비축분이 몇 주 버티는지 계산해 줍니다.'],
+  ['반응과 거리 두기','댓글과 조회수는 정해진 시간에만 보세요. 큰 방향은 기획서를 기준으로 판단하고, 반응은 장(arc) 단위로 반영합니다.','악플 하나에 기획을 바꾸지 마세요. 반복되는 지적만 메모해 두세요.'],
+  ['휴식도 계획하기','장이 끝나는 지점마다 짧은 휴재를 미리 공지해 두면 번아웃을 막고 다음 장을 준비할 수 있습니다.','갑작스러운 휴재보다 예고된 휴재가 독자 이탈이 적습니다.'],
+  ['몸 관리','손목·어깨·눈·수면은 연재 체력 그 자체입니다. 50분 쓰고 10분 쉬기 같은 규칙을 정하세요.','']
+ ],
+ structure:[
+  ['장(아크) 단위 설계','20~40화를 한 장으로 묶고, 장마다 목표–위기–클라이맥스–보상을 정하세요. 장 하나가 끝나도 작품 전체의 질문은 남아 있어야 합니다.'],
+  ['매 화의 기본 구조','시작에서 직전 화의 절단을 받아 주고 → 중간에 이야기 하나를 진전시키고 → 끝에서 다시 끊습니다. “아무 일도 일어나지 않은 화”가 이탈을 만듭니다.'],
+  ['떡밥 기록하기','떡밥을 심은 화와 회수할 화를 기록해 두세요. 작은 떡밥은 몇 화 안에, 큰 떡밥은 장 끝에서 회수합니다. 오래 방치된 떡밥은 독자가 먼저 기억합니다.'],
+  ['보상 주기 정하기','장르마다 독자가 기다리는 보상(설렘, 레벨업, 사이다, 단서)이 있습니다. 몇 화마다 하나씩 줄지 정해 두면 흐름이 처지지 않습니다.'],
+  ['다음 목표를 미리 보여 주기','한 목표를 이루기 직전에 더 큰 다음 목표를 예고하세요. 장과 장 사이에서 독자가 떠나는 것을 막습니다.'],
+  ['설정집 만들기','인물 이름·나이·말투·능력 수치·지명을 따로 기록하세요. 연재가 길어질수록 설정 오류가 가장 흔한 지적이 됩니다.']
+ ],
+ slump:[
+  ['무대 넓히기','같은 공간에서 같은 갈등이 반복되면 처집니다. 더 큰 도시, 더 높은 등급, 더 넓은 세계로 옮기세요.'],
+  ['관계 흔들기','동료의 배신, 고백, 이별, 새 동료의 합류처럼 관계가 바뀌면 같은 사건도 새롭게 읽힙니다.'],
+  ['숨긴 진실 공개','처음부터 심어 둔 큰 비밀을 중반에 한 겹 벗기면 작품 전체를 다시 보게 만듭니다.'],
+  ['새 라이벌 투입','주인공과 비슷하거나 더 강한 상대가 나타나면 성장 서사에 다시 긴장이 생깁니다.'],
+  ['주인공의 패배 한 번','계속 이기기만 하면 긴장이 사라집니다. 의미 있는 패배 뒤의 재기는 큰 보상이 됩니다.'],
+  ['장 끝에서 정리하고 새로 열기','중반에 장을 확실히 마무리하고 새 장을 여는 것만으로도 독자는 “새 시즌”처럼 다시 몰입합니다.']
+ ],
+ engine:{
+  romance:'관계의 단계. 장마다 관계를 한 단계 진전시키고(호감→갈등→확신→공개→위기) 새로운 장애물을 하나씩 둡니다.',
+  rofan:'생존 플래그 꺾기 → 세계의 음모 확장 → 로맨스 확정. 원작과 달라진 점이 쌓일수록 새로운 위험이 생깁니다.',
+  hyunpan:'성장 무대의 확장. 등급·랭킹·시장 규모가 커질수록 새 적과 새 보상이 자연스럽게 생깁니다.',
+  fantasy:'여정의 지도. 지역 하나가 한 장이 되고, 지역마다 새 동료·새 적·세계의 비밀 조각을 둡니다.',
+  murim:'경지 상승과 은원 정리. 장마다 하나의 은원을 정리하고, 대결 상대를 단계적으로 강하게 둡니다.',
+  mystery:'사건 단위 에피소드 + 장기 흑막. 사건 하나를 풀 때마다 큰 비밀의 조각을 하나씩 줍니다.',
+  lightnovel:'에피소드형 소사건과 캐릭터 추가. 짧은 사건을 반복하면서 캐릭터 관계를 조금씩 넓힙니다.',
+  bl:'감정의 밀당 순환과 관계 이정표. 사건이 작아도 감정의 이정표(자각, 고백, 위기, 확신)가 연재를 끌고 갑니다.'
+ }
+};
+const RUN = {
+ kimbiseo:'“왜 그만두려 할까”라는 질문을 쥔 채, 연애의 진전과 과거 인연의 진실 공개를 번갈아 배치한다.',
+ saenae:'비밀 하나가 들킬 위기를 회차마다 새로 만들고, 한 비밀이 풀리면 다음 비밀로 긴장을 옮긴다.',
+ remarried:'이혼 이후 새로운 결혼 생활과 나라 사이의 정치로 무대를 넓혀 긴 연재를 이어 간다.',
+ oak:'영지 생활과 전쟁 같은 큰 사건이 번갈아 나오고, 여주의 성장 단계가 장의 구분점이 된다.',
+ orv:'시나리오가 번호처럼 이어져, “다음 시나리오”가 자연스러운 다음 장이 된다.',
+ sololv:'던전과 헌터 등급이 계속 커지며 무대가 확장되고, 능력의 비밀이 장기 떡밥으로 남는다.',
+ chaebol:'시대(연도)를 따라 실제 경제 사건이 이어져, 장마다 새로운 투자와 승부가 생긴다.',
+ debut:'오디션 → 데뷔 → 활동으로 단계가 분명하고, 상태창 미션이 회차 목표를 계속 공급한다.',
+ hwasan:'문파 재건의 다음 목표(대회, 연합, 더 강한 적)가 계속 생기고, 제자 각각의 성장 회차가 있다.',
+ dragonraja:'여정의 경유지마다 새 사건과 인물이 등장하는 로드무비 구조다.',
+ goedam:'괴담 하나가 한 장이 되는 에피소드형이고, 회사와 세계의 비밀이 장기 떡밥이다.',
+ slime:'개인 성장에서 마을, 나라 건설로 규모가 커지며 장마다 새로운 세력과의 관계가 생긴다.',
+ sao:'게임 세계와 무대를 바꿔 이야기를 새로 시작하며 시리즈를 이어 간다.',
+ semantic:'갈등 → 협업 → 관계 변화로 단계가 명확해, 큰 사건 없이도 감정의 이정표가 연재를 끌고 간다.',
+ marryhusband:'복수의 단계(계획 → 진행 → 폭로)마다 장이 나뉘고, 바꾼 운명이 다른 형태로 돌아오는 위기가 반복된다.',
+ redsleeve:'궁녀의 일상 사건, 궁중 정치, 감정선을 교차하며 역사의 흐름을 따라 진행한다.',
+ tomorrow:'과거를 바꿀 때마다 새로운 위기가 생기는 구조라 다음 위기가 계속 공급된다.',
+ onlydaughter:'주인공의 나이(성장 단계)에 따라 장이 나뉘고, 새 인물과 궁중 사건이 더해진다.',
+ villainess:'공략 대상마다 호감도 사건이 생기고, 게임 세계에 숨은 진실이 장기 떡밥이 된다.',
+ trauma:'환자 한 명 한 명의 에피소드와 “센터를 지킬 수 있나”라는 장기 갈등이 함께 간다.',
+ moonsculptor:'퀘스트 → 지역 → 대륙으로 무대가 커지고, 짠돌이 주인공의 개그가 일정한 톤을 지킨다.',
+ tearbird:'일행의 여정과 여러 세력의 음모가 겹겹이 진행되며 세계의 비밀이 조금씩 드러난다.',
+ swordfamily:'가문 안의 경쟁에서 바깥 세계로 무대를 넓히고, 회귀 전 기억이 다음 사건을 예고한다.',
+ madmaniac:'과거의 인연을 하나씩 다시 만나며 장마다 새로운 관계와 은원을 정리한다.',
+ nanomachine:'후계 경쟁의 단계와 나노머신 기능의 업그레이드가 꾸준한 보상이 된다.',
+ killermall:'습격 → 추리 → 과거 공개의 순환으로 액션과 미스터리를 함께 끌고 간다.',
+ rezero:'장마다 새로운 루프 퍼즐과 지켜야 할 사람이 생기고, 이전 장의 상처가 누적된다.',
+ konosuba:'짧은 사건 단위 에피소드에 캐릭터 개그가 고정되어, 어느 회차부터 읽어도 재미있다.',
+ mushoku:'나이와 장소에 따라 인생의 단계가 장이 되어, 성장 소설처럼 길게 이어진다.',
+ mdzs:'현재 사건의 조사와 과거 회상을 교차해 진실을 단계적으로 공개한다.',
+ tgcf:'귀신 사건 단위로 장을 나누고, 장마다 과거 인연의 조각을 공개한다.'
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GM=Object.fromEntries(GENRES.map(g=>[g.id,g]));
+const uid8=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const LK='wn-v1';
+
+/* ---------- state & storage ---------- */
+let works={}, eps={}, ui={view:'guide',g:'romance',w:null,e:null,hg:'all',ht:'all',ho:null};
+let mode='local', col=null, dl=null, sample=null;
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function loadLocal(){const d=lsGet(LK);if(d){works=d.works||{};eps=d.eps||{}}const u=lsGet(LK+'-ui');if(u)Object.assign(ui,u)}
+function saveLocal(){lsSet(LK,{works,eps})}
+function saveUi(){lsSet(LK+'-ui',ui)}
+const dirty=new Set(), chains={};let tmr=null;
+function mark(key){dirty.add(key);setSave('저장 중…');clearTimeout(tmr);tmr=setTimeout(flush,700)}
+function flush(){saveLocal();const keys=[...dirty];dirty.clear();
+ if(mode!=='db'){setSave('이 브라우저에 저장됨');return}
+ let pending=keys.map(k=>{const obj=k[0]==='w'?works[k.slice(2)]:eps[k.slice(2)];
+  const run=()=>obj?col.doc(k).set(JSON.parse(JSON.stringify(obj))):col.doc(k).delete();
+  chains[k]=(chains[k]||Promise.resolve()).then(run,run);return chains[k]});
+ Promise.all(pending).then(()=>setSave('저장됨'),e=>{setSave(e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장 실패 — 이 브라우저에만 저장됨')});
+}
+function setSave(t){$('#save').textContent=t}
+
+async function initDb(){
+ if(!window.claude||!claude.use)return;
+ claude.use('sample').then(s=>{sample=s;if(s)$('#ai-card').classList.remove('hide')});
+ claude.use('downloads').then(d=>{dl=d});
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ if(!db||!user)return;
+ const id=await user.id();if(!id)return;
+ col=db.collection('data/users/'+id);
+ let snap;
+ try{snap=await Promise.race([col.get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))])}catch(e){return}
+ if(snap.empty&&snap.metadata.fromCache)return;
+ mode='db';
+ if(snap.empty){ // first time on this account: move this browser's drafts in
+  const ks=[...Object.keys(works).map(k=>'w-'+k),...Object.keys(eps).map(k=>'e-'+k)];
+  ks.forEach(k=>dirty.add(k));if(ks.length)flush();
+ }else{
+  const W={},E={};
+  snap.docs.forEach(d=>{const v=d.data();if(!v)return;const o=JSON.parse(JSON.stringify(v));
+   if(d.id.startsWith('w-'))W[d.id.slice(2)]=o;else if(d.id.startsWith('e-'))E[d.id.slice(2)]=o});
+  works=W;eps=E;saveLocal();
+  if(ui.w&&!works[ui.w])ui.w=null;
+  render();
+ }
+ $('#store-note').textContent='계정에 저장돼요 — 다른 기기에서도 이어 쓸 수 있어요. 내 작품은 나만 볼 수 있어요.';
+ setSave('저장됨');
+}
+
+/* ---------- helpers ---------- */
+const curW=()=>ui.w&&works[ui.w];
+const workEps=wid=>Object.values(eps).filter(e=>e.w===wid).sort((a,b)=>a.o-b.o);
+function accent(){let g;
+ if(ui.view==='guide')g=GM[ui.g];else if(ui.view==='hits')g=GM[ui.hg]||GM[(EXAMPLES.find(x=>x.id===ui.ho)||{}).g];else{const w=curW();g=w&&GM[w.genre]}
+ document.documentElement.style.setProperty('--g',(g||GENRES[0]).c);
+}
+function newWork(genre){const id=uid8();
+ works[id]={id,title:'제목 없는 작품',genre:genre||ui.g||'romance',tropes:[],log:'',want:'',lack:'',power:'',rival:'',world:'',arcs:[{ep:'1',ev:'',hook:''},{ep:'10',ev:'',hook:''}],ck:{},hooks:[],hookNote:'',days:[],pub:0,goal:3000,daily:{},seeds:[],t:Date.now()};
+ ui.w=id;mark('w-'+id);const e=addEp(id);ui.e=e;go('plan');
+}
+function addEp(wid){const list=workEps(wid);const id=uid8();
+ eps[id]={id,w:wid,o:list.length?list[list.length-1].o+1:1,title:'',body:'',ck:{},t:Date.now()};mark('e-'+id);return id}
+function touch(){const w=curW();if(w){w.t=Date.now();mark('w-'+w.id)}}
+
+/* ---------- navigation ---------- */
+function go(v){ui.view=v;saveUi();
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ render();window.scrollTo(0,0)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act=new]');if(a)newWork()});
+
+function render(){accent();const w=curW();
+ $('#cur').textContent=w?(w.title+' · '+GM[w.genre].name):'';
+ if(ui.view==='guide')renderGuide();else if(ui.view==='hits')renderHits();else if(ui.view==='serial')renderSerial();else if(ui.view==='plan')renderPlan();else if(ui.view==='write')renderWrite();else renderWorks();
+}
+
+/* ---------- guide ---------- */
+function list(a){return '<ul class="pts">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+function renderGuide(){
+ $('#gtabs').innerHTML=GENRES.map(g=>`<button class="gtab${g.id===ui.g?' on':''}" data-g="${g.id}"><b style="background:${g.c}"></b>${esc(g.name)}</button>`).join('');
+ const g=GM[ui.g];
+ $('#gbody').innerHTML=`<div class="band"><h2>${esc(g.name)}</h2><div>${esc(g.def)}</div></div>
+ <div class="grid">
+  <div class="card"><div class="k">독자가 기대하는 것</div>${list(g.expect)}</div>
+  <div class="card"><div class="k">1화 체크리스트</div>${list(g.ep1)}</div>
+  <div class="card"><div class="k">인기 키워드</div><div class="chips">${g.tropes.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>
+  <div class="card"><div class="k">연재 리듬</div>${list(g.rhythm)}</div>
+  <div class="card"><div class="k">주인공·인물 설계 팁</div>${list(g.hero)}</div>
+  <div class="card"><div class="k">피해야 할 실수</div>${list(g.avoid)}</div>
+  <div class="card"><div class="k">기획할 때 정해 둘 것</div>${list(g.plan)}</div>
+  ${(()=>{const xs=EXAMPLES.filter(x=>x.g===g.id);return xs.length?`<div class="card"><div class="k">이 장르 성공작 후킹 포인트</div>${xs.map(x=>`<div class="hk"><b>${esc(x.t)}</b> — ${esc(x.h.map(h=>HOOKS[h].n).join(', '))}<br><span class="muted">${esc(x.pts[0][0])}: ${esc(x.pts[0][1])}</span><br><button class="btn sm" data-hit="${x.id}" style="margin-top:6px">자세히 보기</button></div>`).join('')}</div>`:''})()}
+  <div class="card"><div class="k">로그라인 예시</div><div class="lg">${esc(g.logline)}</div>
+   <button class="btn p" id="g-start" style="margin-top:12px">이 장르로 새 작품 시작</button></div>
+ </div>`;
+ $('#common').innerHTML=COMMON.map(c=>`<div class="card"><div class="k">${esc(c.t)}</div><div style="font-size:14px">${esc(c.d)}</div></div>`).join('');
+}
+$('#gtabs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;ui.g=b.dataset.g;saveUi();renderGuide();accent()};
+$('#gbody').addEventListener('click',e=>{if(e.target.id==='g-start')newWork(ui.g);const h=e.target.dataset.hit;if(h){ui.ho=h;ui.hg=ui.g;ui.ht='all';go('hits');const el=document.getElementById('hit-'+h);el&&el.scrollIntoView({block:'start'})}});
+
+/* ---------- hits (success analysis) ---------- */
+function renderHits(){
+ const gs=[['all','전체'],...GENRES.filter(g=>EXAMPLES.some(x=>x.g===g.id)).map(g=>[g.id,g.name])];
+ $('#h-genre').innerHTML=gs.map(([id,n])=>`<button class="chip${ui.hg===id?' on':''}" data-hg="${id}">${esc(n)}</button>`).join('');
+ $('#h-type').innerHTML=[['all','전체'],...Object.entries(HOOKS).map(([k,v])=>[k,v.n])].map(([id,n])=>`<button class="chip${ui.ht===id?' on':''}" data-ht="${id}">${esc(n)}</button>`).join('');
+ const xs=EXAMPLES.filter(x=>(ui.hg==='all'||x.g===ui.hg)&&(ui.ht==='all'||x.h.includes(ui.ht)));
+ $('#h-list').innerHTML=xs.length?xs.map(x=>{const g=GM[x.g],open=ui.ho===x.id;
+  return `<div class="hit" id="hit-${x.id}" style="--hc:${g.c}"><button data-ho="${x.id}" aria-expanded="${open}"><span class="k" style="color:${g.c}">${esc(g.name)}</span><div class="ti">${esc(x.t)}<span class="by">${esc(x.a)}</span></div>
+  <div class="muted" style="margin-top:4px">${esc(x.set)}</div><div>${x.h.map(h=>`<span class="tag">${esc(HOOKS[h].n)}</span>`).join('')}</div>
+  <div class="muted" style="margin-top:6px">${open?'접기 ▲':'후킹 포인트 보기 ▼'}</div></button>
+  ${open?`<div class="det"><div class="k">1화가 독자에게 던지는 질문</div><div class="hq">${esc(x.q)}</div>
+   <div class="k">독자를 붙잡은 후킹 포인트</div>${x.pts.map((p,i)=>`<div class="hp"><b class="n">${i+1}</b><div class="ht">${esc(p[0])}</div><div class="hd">${esc(p[1])}</div></div>`).join('')}
+   <div class="k" style="margin-top:12px">내 작품에 적용하기</div><ul class="pts">${x.learn.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+   ${RUN[x.id]?`<div class="k" style="margin-top:12px">긴 연재를 이어 간 장치</div><div class="hk" style="border:0">${esc(RUN[x.id])}</div>`:''}
+   <div class="k" style="margin-top:12px">쓰인 후킹 유형</div>${x.h.map(h=>`<div class="hk"><b>${esc(HOOKS[h].n)}</b> — ${esc(HOOKS[h].d)}<br><span class="muted">스스로 묻기: ${esc(HOOKS[h].q)}</span></div>`).join('')}
+   <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${curW()?`<button class="btn sm p" data-apply="${x.id}">이 후킹 유형을 「${esc(curW().title)}」에 추가</button>`:''}<button class="btn sm" data-guide="${x.g}">${esc(g.name)} 장르 가이드</button></div>
+  </div>`:''}</div>`}).join(''):'<div class="card empty">조건에 맞는 작품이 없어요.</div>';
+ const w=curW();
+ $('#h-dict').innerHTML=Object.entries(HOOKS).map(([k,v])=>{const on=w&&(w.hooks||[]).includes(k);const n=EXAMPLES.filter(x=>x.h.includes(k)).map(x=>x.t);
+  return `<div class="card"><div class="k">${esc(v.n)}</div><div style="font-size:14px">${esc(v.d)}</div><div class="muted" style="margin-top:6px">예: ${esc(n.join(', '))}</div>
+  ${w?`<button class="btn sm${on?' p':''}" data-hk="${k}" style="margin-top:8px">${on?'내 작품에 추가됨':'내 작품에 추가'}</button>`:''}</div>`}).join('');
+}
+$('#v-hits').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.hg){ui.hg=d.hg;accent()}else if(d.ht)ui.ht=d.ht;
+ else if(d.ho){ui.ho=ui.ho===d.ho?null:d.ho;accent()}
+ else if(d.guide){ui.g=d.guide;go('guide');return}
+ else if(d.apply){const w=curW(),x=EXAMPLES.find(x=>x.id===d.apply);w.hooks=[...new Set([...(w.hooks||[]),...x.h])];if(!w.hookNote)w.hookNote='';touch();t.textContent='추가됨 — 작품 기획에서 확인하세요';return}
+ else if(d.hk){const w=curW();w.hooks=w.hooks||[];w.hooks=w.hooks.includes(d.hk)?w.hooks.filter(h=>h!==d.hk):[...w.hooks,d.hk];touch()}
+ else return;
+ saveUi();renderHits()});
+
+/* ---------- plan ---------- */
+const PF={title:'#p-title',log:'#p-log',want:'#p-want',lack:'#p-lack',power:'#p-power',rival:'#p-rival',world:'#p-world'};
+function renderPlan(){const w=curW();
+ $('#plan-empty').classList.toggle('hide',!!w);$('#plan-form').classList.toggle('hide',!w);if(!w)return;
+ const g=GM[w.genre];
+ $('#p-genre').innerHTML=GENRES.map(x=>`<option value="${x.id}"${x.id===w.genre?' selected':''}>${esc(x.name)}</option>`).join('');
+ for(const k in PF){const el=$(PF[k]);if(document.activeElement!==el)el.value=w[k]||''}
+ $('#p-log').placeholder='예) '+g.logline;
+ $('#p-logex').textContent='팁: 「누가 + 어떤 상황에서 + 무엇을 하려 하는가 + 무엇이 걸려 있나」가 들어가면 좋아요.';
+ const extra=w.tropes.filter(t=>!g.tropes.includes(t));
+ $('#p-tropes').innerHTML=[...g.tropes,...extra].map(t=>`<button class="chip${w.tropes.includes(t)?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')+'<button class="chip" data-t="+">+ 직접 입력</button>';
+ $('#p-herotip').textContent=g.name+' 인물 팁 — '+g.hero.join(' / ');
+ renderHookPlan();renderArcs();renderCk('#p-ck','#p-ckn',g.plan,w.ck,()=>touch());
+}
+function renderHookPlan(){const w=curW();w.hooks=w.hooks||[];
+ $('#p-hooks').innerHTML=Object.entries(HOOKS).map(([k,v])=>`<button class="chip${w.hooks.includes(k)?' on':''}" data-hk="${k}">${esc(v.n)}</button>`).join('');
+ $('#p-hookq').innerHTML=w.hooks.map(k=>`<div class="hk"><b>${esc(HOOKS[k].n)}</b> — ${esc(HOOKS[k].q)}<br><span class="muted">참고 작품: ${esc(EXAMPLES.filter(x=>x.h.includes(k)).map(x=>x.t).join(', '))}</span></div>`).join('')||'<div class="muted" style="margin-top:8px">아직 고른 후킹 유형이 없어요. 성공작 분석 탭에서 예시를 보고 골라도 좋아요.</div>';
+ if(document.activeElement!==$('#p-hooknote'))$('#p-hooknote').value=w.hookNote||'';
+}
+$('#p-hooks').onclick=e=>{const b=e.target.closest('[data-hk]');if(!b)return;const w=curW();const k=b.dataset.hk;w.hooks=w.hooks.includes(k)?w.hooks.filter(h=>h!==k):[...w.hooks,k];touch();renderHookPlan()};
+$('#p-hooknote').addEventListener('input',e=>{const w=curW();if(!w)return;w.hookNote=e.target.value;touch()});
+function renderArcs(){const w=curW();
+ $('#p-arc').innerHTML=w.arcs.map((a,i)=>`<tr data-i="${i}"><td><input type="text" data-k="ep" value="${esc(a.ep)}" aria-label="회차"></td><td><input type="text" data-k="ev" value="${esc(a.ev)}" aria-label="사건"></td><td><input type="text" data-k="hook" value="${esc(a.hook)}" aria-label="엔딩 훅"></td><td><button class="btn sm" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join('');
+}
+function renderCk(box,cnt,items,store,onchg){
+ $(box).innerHTML=items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"${store[t]?' checked':''}><span>${esc(t)}</span></label>`).join('');
+ const n=items.filter(t=>store[t]).length;if(cnt)$(cnt).textContent=n+' / '+items.length;
+ $(box).onchange=e=>{const t=items[+e.target.dataset.i];if(e.target.checked)store[t]=true;else delete store[t];onchg();
+  if(cnt)$(cnt).textContent=items.filter(t=>store[t]).length+' / '+items.length};
+}
+for(const k in PF)$(PF[k]).addEventListener('input',e=>{const w=curW();if(!w)return;w[k]=e.target.value;touch();if(k==='title')$('#cur').textContent=w.title+' · '+GM[w.genre].name});
+$('#p-genre').onchange=e=>{const w=curW();w.genre=e.target.value;touch();render()};
+$('#p-tropes').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const w=curW();let t=b.dataset.t;
+ if(t==='+'){const box=document.createElement('input');box.type='text';box.placeholder='키워드 입력 후 Enter';box.style.width='160px';b.replaceWith(box);box.focus();
+  box.onkeydown=ev=>{if(ev.key==='Enter'){const v=box.value.trim().slice(0,20);if(v&&!w.tropes.includes(v)){w.tropes.push(v);touch()}renderPlan()}else if(ev.key==='Escape')renderPlan()};return}
+ w.tropes=w.tropes.includes(t)?w.tropes.filter(x=>x!==t):[...w.tropes,t];touch();b.classList.toggle('on')};
+$('#p-arc').addEventListener('input',e=>{const tr=e.target.closest('tr');const w=curW();w.arcs[+tr.dataset.i][e.target.dataset.k]=e.target.value;touch()});
+$('#p-arc').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;const w=curW();w.arcs.splice(+d,1);touch();renderArcs()});
+$('#arc-add').onclick=()=>{const w=curW();w.arcs.push({ep:'',ev:'',hook:''});touch();renderArcs();const ins=document.querySelectorAll('#p-arc tr:last-child input');ins[0]&&ins[0].focus()};
+
+/* ---------- serial (연재 비법) ---------- */
+const DAYN=['일','월','화','수','목','금','토'];
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function addDaily(n){const w=curW();if(!w||n<=0)return;w.daily=w.daily||{};const k=today();w.daily[k]=(w.daily[k]||0)+n;
+ const ks=Object.keys(w.daily).sort();while(ks.length>90)delete w.daily[ks.shift()];touch()}
+function sDefaults(w){w.days=w.days||[];w.pub=w.pub||0;w.goal=w.goal||3000;w.daily=w.daily||{};w.seeds=w.seeds||[]}
+function renderSerial(){const w=curW();
+ $('#s-habit').innerHTML=SERIAL.habit.map(([t,d,tip])=>`<div class="card"><div class="k">${esc(t)}</div><div style="font-size:14px">${esc(d)}</div>${tip?`<div class="muted" style="margin-top:6px">${esc(tip)}</div>`:''}</div>`).join('');
+ $('#s-struct').innerHTML=SERIAL.structure.map(([t,d],i)=>`<div class="card"><div class="k">${i+1}. ${esc(t)}</div><div style="font-size:14px">${esc(d)}</div></div>`).join('');
+ $('#s-slump').innerHTML=SERIAL.slump.map(([t,d])=>`<div class="card"><div class="k">${esc(t)}</div><div style="font-size:14px">${esc(d)}</div></div>`).join('');
+ const mg=w?w.genre:null;
+ $('#s-engine').innerHTML=GENRES.map(g=>`<div class="hk"${g.id===mg?` style="background:var(--soft);border-radius:8px;padding:8px 10px"`:''}><b style="color:${g.c}">${esc(g.name)}</b>${g.id===mg?' <span class="tag">내 작품</span>':''} — ${esc(SERIAL.engine[g.id])}</div>`).join('');
+ const rg=ui.rg||mg||'all';
+ $('#s-rg').innerHTML=[['all','전체'],...GENRES.map(g=>[g.id,g.name])].map(([id,n])=>`<button class="chip${rg===id?' on':''}" data-rg="${id}">${esc(n)}</button>`).join('');
+ $('#s-run').innerHTML=EXAMPLES.filter(x=>rg==='all'||x.g===rg).map(x=>`<div class="hk"><b>${esc(x.t)}</b> <span class="muted">${esc(GM[x.g].name)}</span><br>${esc(RUN[x.id]||'')}</div>`).join('')||'<div class="muted">이 장르 예시가 아직 없어요.</div>';
+ renderManage();
+}
+$('#s-rg').onclick=e=>{const b=e.target.closest('[data-rg]');if(!b)return;ui.rg=b.dataset.rg;saveUi();renderSerial()};
+function renderManage(){const w=curW();const box=$('#s-manage');
+ if(!w){box.innerHTML='<h3>연재 관리</h3><div class="muted">작품을 만들면 비축분, 하루 작성량, 떡밥을 관리할 수 있어요.</div><button class="btn p" data-act="new" style="margin-top:8px">새 작품 만들기</button>';return}
+ sDefaults(w);
+ const list=workEps(w.id);const done=list.filter(e=>e.body.replace(/\n/g,'').length>=3000).length;
+ const stock=Math.max(0,done-w.pub);const per=w.days.length;
+ const weeks=per?stock/per:0;
+ const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([today(d),d])}
+ const mx=Math.max(w.goal,...days.map(([k])=>w.daily[k]||0));
+ let streak=0;for(let i=0;;i++){const d=new Date();d.setDate(d.getDate()-i);const v=w.daily[today(d)]||0;if(v>0)streak++;else if(i>0)break;if(i>365)break}
+ const tn=w.daily[today()]||0;
+ const late=w.seeds.filter(s=>!s.done&&+s.pay&&+s.pay<=w.pub);
+ box.innerHTML=`<h3>연재 관리 · ${esc(w.title)}</h3>
+ <label class="f">연재 요일</label><div class="chips" id="s-days">${[1,2,3,4,5,6,0].map(d=>`<button class="chip${w.days.includes(d)?' on':''}" data-day="${d}">${DAYN[d]}</button>`).join('')}</div>
+ <div class="row"><div><label class="f" for="s-pub">지금까지 공개한 회차 수</label><input type="number" id="s-pub" min="0" value="${w.pub}"></div>
+ <div><label class="f" for="s-goal">하루 목표 글자 수(공백 제외)</label><input type="number" id="s-goal" min="100" step="100" value="${w.goal}"></div></div>
+ <div class="sbig">
+  <div class="st"><span>써 둔 회차(3,000자 이상)</span><b>${done}화</b></div>
+  <div class="st"><span>비축분</span><b style="color:${stock<5?'var(--warn)':'var(--ok)'}">${stock}화</b></div>
+  <div class="st"><span>비축분으로 버틸 기간</span><b>${per?(weeks>=1?weeks.toFixed(1)+'주':Math.floor(weeks*7)+'일'):'요일을 정하세요'}</b></div>
+  <div class="st"><span>오늘 쓴 글자</span><b>${tn.toLocaleString()}자</b><div class="bar"><i style="width:${Math.min(100,Math.round(tn/w.goal*100))}%"></i></div></div>
+  <div class="st"><span>연속 작성</span><b>${streak}일</b></div>
+ </div>
+ <div class="${stock<5?'warn':'muted'}">${stock<5?`비축분이 ${stock}화예요. 연재 전 10화 이상, 연재 중에도 5화 이상을 유지하면 안정적이에요.`:`좋아요. 주 ${per}회 연재라면 비축분으로 약 ${weeks.toFixed(1)}주를 버틸 수 있어요.`}${per?` 비축분을 유지하려면 일주일에 ${per}화 이상 써야 해요.`:''}</div>
+ <label class="f">최근 14일 작성량</label>
+ <div class="days">${days.map(([k,d])=>{const v=w.daily[k]||0;return `<div title="${k}: ${v}자"><i class="${v<w.goal?'lo':''}" style="height:${Math.round(v/mx*70)}px"></i>${d.getDate()}</div>`}).join('')}</div>
+ <div class="muted" style="margin-top:4px">회차 쓰기 화면에서 쓴 글자 수가 자동으로 기록돼요. 진한 막대는 하루 목표를 채운 날.</div>
+ <h3 style="margin-top:18px">떡밥 관리</h3><div class="muted">심은 떡밥과 회수할 회차를 기록하세요. 공개한 회차를 지났는데 회수하지 않은 떡밥은 경고해 드려요.</div>
+ ${late.length?`<div class="warn" style="margin-top:6px">회수 예정이 지난 떡밥 ${late.length}개: ${esc(late.map(s=>s.t||'(내용 없음)').join(', '))}</div>`:''}
+ <table class="arc" style="margin-top:6px"><thead><tr><th>떡밥 내용</th><th style="width:70px">심은 화</th><th style="width:70px">회수 화</th><th style="width:44px">회수</th><th style="width:36px"></th></tr></thead>
+ <tbody id="s-seeds">${w.seeds.map((s,i)=>`<tr data-i="${i}"><td><input type="text" data-k="t" value="${esc(s.t)}" aria-label="떡밥 내용"></td><td><input type="text" data-k="at" value="${esc(s.at)}" aria-label="심은 화"></td><td><input type="text" data-k="pay" value="${esc(s.pay)}" aria-label="회수 화"></td><td style="text-align:center"><input type="checkbox" data-k="done"${s.done?' checked':''} aria-label="회수 완료"></td><td><button class="btn sm" data-sdel="${i}" aria-label="삭제">×</button></td></tr>`).join('')}</tbody></table>
+ <button class="btn sm" id="s-add" style="margin-top:8px">+ 떡밥 추가</button>`;
+}
+$('#s-manage').addEventListener('click',e=>{const w=curW();if(!w)return;const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.day!=null){const d=+b.dataset.day;w.days=w.days.includes(d)?w.days.filter(x=>x!==d):[...w.days,d];touch();renderManage()}
+ else if(b.id==='s-add'){w.seeds.push({t:'',at:'',pay:'',done:false});touch();renderManage();const r=document.querySelectorAll('#s-seeds tr');r.length&&r[r.length-1].querySelector('input').focus()}
+ else if(b.dataset.sdel!=null){w.seeds.splice(+b.dataset.sdel,1);touch();renderManage()}});
+$('#s-manage').addEventListener('change',e=>{const w=curW();if(!w)return;const t=e.target;
+ if(t.id==='s-pub'){w.pub=Math.max(0,parseInt(t.value)||0);touch();renderManage()}
+ else if(t.id==='s-goal'){w.goal=Math.max(100,parseInt(t.value)||3000);touch();renderManage()}
+ else if(t.dataset.k==='done'){w.seeds[+t.closest('tr').dataset.i].done=t.checked;touch();renderManage()}});
+$('#s-manage').addEventListener('input',e=>{const w=curW();const t=e.target;if(!w||!t.closest('#s-seeds')||t.type==='checkbox')return;w.seeds[+t.closest('tr').dataset.i][t.dataset.k]=t.value;touch()});
+
+/* ---------- write ---------- */
+function analyze(t){
+ const lines=t.split('\n').map(s=>s.trim()).filter(Boolean);
+ const withSp=t.replace(/\n/g,'').length, noSp=t.replace(/\s/g,'').length;
+ const total=lines.reduce((a,l)=>a+l.length,0)||1;
+ const dlg=lines.filter(l=>/^["“”'‘’「『]/.test(l)).reduce((a,l)=>a+l.length,0);
+ const long=lines.filter(l=>l.length>200).length;
+ return {lines,withSp,noSp,paras:lines.length,avg:lines.length?Math.round(total/lines.length):0,dlg:Math.round(dlg/total*100),long,first:lines[0]||'',last:lines[lines.length-1]||''};
+}
+const TARGET=5000;
+function renderStats(){const e=eps[ui.e];if(!e)return;const a=analyze(e.body);
+ const pct=Math.min(100,Math.round(a.withSp/TARGET*100));
+ $('#stats').innerHTML=`<div class="st" style="grid-column:1/-1"><span>공백 포함</span><b>${a.withSp.toLocaleString()}자</b><div class="bar"><i style="width:${pct}%"></i></div><span>목표 약 ${TARGET.toLocaleString()}자 기준 ${pct}%</span></div>
+ <div class="st"><span>공백 제외</span><b>${a.noSp.toLocaleString()}</b></div><div class="st"><span>문단 수</span><b>${a.paras}</b></div>
+ <div class="st"><span>평균 문단 길이</span><b>${a.avg}자</b></div><div class="st"><span>대사 비율</span><b>${a.dlg}%</b></div>`;
+ const tips=[];
+ if(!a.paras){$('#tips').innerHTML='<div class="tip">원고를 쓰기 시작하면 분량·문단·절단을 점검해 드려요.</div>';return}
+ tips.push(a.long?['w',`200자가 넘는 긴 문단이 ${a.long}개 있어요. 모바일에선 1~3문장으로 끊어 주세요.`]:['ok','긴 문단 없이 모바일에서 읽기 좋아요.']);
+ tips.push(a.avg>120?['w','평균 문단이 길어요(120자 이상). 줄바꿈을 늘려 보세요.']:['ok',`평균 문단 ${a.avg}자 — 적당해요.`]);
+ tips.push(a.first.length>80?['w','첫 문장이 길어요. 첫 줄은 짧고 강하게 시작하면 이탈이 줄어요.']:['ok','첫 문장이 짧고 읽기 쉬워요.']);
+ const hook=/[?？!！…~—―]["”’」』]?$|\.\.\.["”’」』]?$/.test(a.last)||a.last.length<=30;
+ tips.push(hook?['ok','마지막 문단이 짧거나 여운·질문으로 끝나요. 절단이 살아 있어요.']:['w','마지막 문단이 평범하게 끝나요. 질문·위기·반전 직전에서 끊어 보세요.']);
+ if(a.withSp<TARGET*0.7)tips.push(['w',`분량이 약 ${(TARGET-a.withSp).toLocaleString()}자 더 필요해요(5,000자 기준, 플랫폼마다 다름).`]);
+ else if(a.withSp>TARGET*1.4)tips.push(['w','분량이 꽤 많아요. 두 회차로 나누면 절단을 하나 더 만들 수 있어요.']);
+ $('#tips').innerHTML=tips.map(([c,t])=>`<div class="tip ${c}">${esc(t)}</div>`).join('');
+}
+function renderWrite(){const w=curW();
+ $('#write-empty').classList.toggle('hide',!!w);$('#write-ed').classList.toggle('hide',!w);if(!w)return;
+ let list=workEps(w.id);if(!list.length){ui.e=addEp(w.id);list=workEps(w.id)}
+ if(!eps[ui.e]||eps[ui.e].w!==w.id)ui.e=list[0].id;
+ $('#eps').innerHTML=list.map((e,i)=>`<button class="ep${e.id===ui.e?' on':''}" data-e="${e.id}">${i+1}화 ${esc(e.title||'')}<small>${e.body.replace(/\n/g,'').length.toLocaleString()}자</small></button>`).join('');
+ const e=eps[ui.e];
+ if(document.activeElement!==$('#body'))$('#body').value=e.body;
+ if(document.activeElement!==$('#ep-title'))$('#ep-title').value=e.title;
+ const n=list.indexOf(e)+1, g=GM[w.genre];
+ const items=n===1?[...g.ep1,...g.epcheck]:[...g.epcheck,'첫 문장에서 바로 장면 속으로 들어간다','마지막 문단을 다음 화가 궁금한 지점에서 끊었다'];
+ $('#ck-h').textContent=(n===1?'1화':n+'화')+' 체크리스트 · '+g.name;
+ renderCk('#ep-ck',null,items,e.ck,()=>mark('e-'+e.id));
+ $('#ai-out').classList.add('hide');
+ renderStats();saveUi();
+}
+function epLabelRefresh(){const b=document.querySelector(`.ep[data-e="${ui.e}"]`);const e=eps[ui.e];if(!b||!e)return;
+ const i=workEps(e.w).indexOf(e)+1;b.innerHTML=`${i}화 ${esc(e.title||'')}<small>${e.body.replace(/\n/g,'').length.toLocaleString()}자</small>`}
+let stT=null;
+$('#body').addEventListener('input',()=>{const e=eps[ui.e];if(!e)return;addDaily($('#body').value.replace(/\s/g,'').length-e.body.replace(/\s/g,'').length);e.body=$('#body').value;e.t=Date.now();mark('e-'+e.id);clearTimeout(stT);stT=setTimeout(()=>{renderStats();epLabelRefresh()},250)});
+$('#ep-title').addEventListener('input',()=>{const e=eps[ui.e];e.title=$('#ep-title').value;mark('e-'+e.id);epLabelRefresh()});
+$('#eps').onclick=ev=>{const b=ev.target.closest('[data-e]');if(!b)return;ui.e=b.dataset.e;renderWrite()};
+$('#ep-add').onclick=()=>{ui.e=addEp(ui.w);touch();renderWrite();$('#body').focus()};
+$('#ep-del').onclick=()=>{const e=eps[ui.e];if(!e)return;
+ confirmBox('이 회차를 삭제할까요?',`${e.title||'제목 없음'} — ${e.body.replace(/\n/g,'').length.toLocaleString()}자. 되돌릴 수 없어요.`,()=>{delete eps[e.id];mark('e-'+e.id);ui.e=null;renderWrite()})};
+$('#ep-prev').onclick=()=>{const e=eps[ui.e];const a=analyze(e.body);
+ openModal('모바일 미리보기',`<div class="phone">${e.title?`<p><b>${esc(e.title)}</b></p>`:''}${a.lines.map(l=>'<p>'+esc(l)+'</p>').join('')||'<p class="muted">내용이 없어요</p>'}</div>`)};
+$('#ep-exp').onclick=()=>{const w=curW(),e=eps[ui.e];const n=workEps(w.id).indexOf(e)+1;
+ exportText(`${w.title}_${n}화.txt`,`${w.title}\n${n}화 ${e.title||''}\n\n${e.body}\n`)};
+
+/* AI feedback */
+let aiAbort=null;
+$('#ai-go').onclick=async()=>{if(!sample)return;const w=curW(),e=eps[ui.e],g=GM[w.genre];
+ if(aiAbort){aiAbort.abort();return}
+ const txt=e.body.trim();const out=$('#ai-out');out.classList.remove('hide');
+ if(txt.length<200){out.textContent='원고가 200자 이상일 때 피드백을 받을 수 있어요.';return}
+ const n=workEps(w.id).indexOf(e)+1;
+ const prompt=`당신은 한국 웹소설 편집자입니다. 아래는 ${g.name} 장르 작품의 ${n}화 원고입니다.
+작품 제목: ${w.title}
+키워드: ${w.tropes.join(', ')||'없음'}
+로그라인: ${w.log||'없음'}
+작가가 노리는 후킹 유형: ${(w.hooks||[]).map(h=>HOOKS[h].n).join(', ')||'없음'}
+1화가 던지는 질문: ${w.hookNote||'없음'}
+
+이 장르에서 독자가 기대하는 것: ${g.expect.join(' / ')}
+${n===1?'1화 체크리스트: '+g.ep1.join(' / '):'회차 체크리스트: '+g.epcheck.join(' / ')}
+피해야 할 실수: ${g.avoid.join(' / ')}
+
+다음 형식으로 한국어로 짧고 구체적으로 피드백하세요. 마크다운 기호 없이 일반 텍스트로 쓰세요.
+[잘한 점] 2개
+[장르 포인트 점검] 위 기대·체크리스트 기준으로 충족/부족을 항목별로
+[후킹] 작가가 노린 후킹 유형이 원고에서 실제로 작동하는지
+[절단(엔딩 훅)] 마지막 장면 평가와 더 강한 엔딩 제안 1개
+[고칠 문장] 원고에서 2~3곳을 인용해 수정 예시
+원고를 대신 써 주지는 말고 작가가 고칠 수 있게 방향을 주세요.
+
+원고:
+"""
+${txt.slice(0,9000)}
+"""`;
+ aiAbort=new AbortController();const btn=$('#ai-go');btn.textContent='중지';out.textContent='읽는 중…';let acc='';
+ try{const r=await sample(prompt,{signal:aiAbort.signal,onText:t=>{acc=(t.startsWith(acc)?t:acc+t);out.textContent=acc}});
+  out.textContent=(r&&r.text)||acc||'응답이 비어 있어요.'}
+ catch(err){const c=err&&err.code;out.textContent=c==='not_granted'?'Claude 사용이 허용되지 않았어요.':c==='rate_limited'?'잠시 후 다시 시도해 주세요(요청이 많아요).':(err&&err.name==='AbortError'?acc+'\n\n(중지됨)':'피드백을 받지 못했어요. 다시 시도해 주세요.')}
+ finally{aiAbort=null;btn.textContent='피드백 받기'}
+};
+
+/* ---------- works ---------- */
+function renderWorks(){const ws=Object.values(works).sort((a,b)=>b.t-a.t);
+ if(mode!=='db')$('#store-note').textContent='이 브라우저에 저장돼요. 백업이 필요하면 작품 전체 내보내기를 이용하세요.';
+ $('#works').innerHTML=ws.length?ws.map(w=>{const l=workEps(w.id);const ch=l.reduce((a,e)=>a+e.body.replace(/\n/g,'').length,0);const g=GM[w.genre]||GENRES[0];
+  return `<div class="work${w.id===ui.w?' on':''}" style="--wc:${g.c}" data-w="${w.id}" tabindex="0"><div class="k" style="color:${g.c}">${esc(g.name)}</div><b>${esc(w.title)}</b>
+  <div class="muted">${l.length}화 · ${ch.toLocaleString()}자</div><div class="muted" style="margin-top:4px">${esc(w.log||'로그라인 없음').slice(0,80)}</div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" data-go="plan">기획</button><button class="btn sm p" data-go="write">쓰기</button></div></div>`}).join('')
+  :'<div class="card empty" style="grid-column:1/-1">아직 작품이 없어요. 장르 가이드에서 장르를 고르고 시작해 보세요.</div>';
+ $('#work-tools').classList.toggle('hide',!curW());
+}
+$('#works').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(!c)return;ui.w=c.dataset.w;ui.e=null;saveUi();
+ const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);else render()});
+$('#works').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('[data-w]');if(c){ui.w=c.dataset.w;ui.e=null;go('plan')}}});
+$('#w-del').onclick=()=>{const w=curW();if(!w)return;const l=workEps(w.id);
+ confirmBox('작품을 삭제할까요?',`「${w.title}」과 회차 ${l.length}개가 모두 삭제돼요. 되돌릴 수 없어요.`,()=>{l.forEach(e=>{delete eps[e.id];mark('e-'+e.id)});delete works[w.id];mark('w-'+w.id);ui.w=null;render()})};
+$('#w-exp').onclick=()=>{const w=curW();if(!w)return;const g=GM[w.genre];
+ const head=`${w.title}\n장르: ${g.name}\n키워드: ${w.tropes.join(', ')}\n로그라인: ${w.log}\n후킹 유형: ${(w.hooks||[]).map(h=>HOOKS[h].n).join(', ')}\n1화의 질문: ${w.hookNote||''}\n\n[인물]\n목표: ${w.want}\n결핍: ${w.lack}\n무기: ${w.power}\n상대역·라이벌: ${w.rival}\n\n[세계관]\n${w.world}\n\n[회차 설계]\n${w.arcs.map(a=>`${a.ep}화 | ${a.ev} | 훅: ${a.hook}`).join('\n')}\n`;
+ const body=workEps(w.id).map((e,i)=>`\n\n==== ${i+1}화 ${e.title||''} ====\n\n${e.body}`).join('');
+ exportText(`${w.title}_전체.txt`,head+body)};
+
+/* ---------- modal / export ---------- */
+function openModal(h,html){$('#m-h').textContent=h;$('#m-b').innerHTML=html;$('#modal').classList.remove('hide')}
+function closeModal(){$('#modal').classList.add('hide');$('#m-b').innerHTML=''}
+$('#m-x').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').classList.contains('hide'))closeModal()});
+function confirmBox(h,msg,ok){openModal(h,`<p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><div style="flex:0 0 auto;min-width:0;display:flex;gap:6px"><button class="btn" id="c-no">취소</button><button class="btn p" id="c-ok">삭제</button></div></div>`);
+ $('#c-no').onclick=closeModal;$('#c-ok').onclick=()=>{closeModal();ok()}}
+async function exportText(name,text){name=name.replace(/[\\/:*?"<>|]/g,'_');
+ if(dl){try{await dl.save({filename:name,data:text});setSave('내보냈어요');return}catch(e){}}
+ if(!window.claude){try{const u=URL.createObjectURL(new Blob([text],{type:name.endsWith('.json')?'application/json':'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);setSave('파일로 저장했어요');return}catch(e){}}
+ openModal('텍스트 복사',`<div class="muted">아래 내용을 복사해 메모장 등에 붙여 넣으세요.</div><textarea id="exp-t" rows="14" style="margin-top:8px"></textarea><button class="btn p" id="exp-c" style="margin-top:8px">전체 복사</button>`);
+ $('#exp-t').value=text;$('#exp-c').onclick=async()=>{const t=$('#exp-t');t.select();try{await navigator.clipboard.writeText(t.value);$('#exp-c').textContent='복사됨'}catch(e){document.execCommand&&document.execCommand('copy');$('#exp-c').textContent='선택됨 — 복사하세요'}}}
+
+/* ---------- theme ---------- */
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'라이트':'다크';lsSet(LK+'-th',t)}
+setTheme(lsGet(LK+'-th')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+loadLocal();go(ui.view||'guide');setSave(Object.keys(works).length?'이 브라우저에 저장됨':'');
+initDb();
+/* ---------- backup (installed app) ---------- */
+if(!window.claude){$('#backup').classList.remove('hide');
+ $('#bk-save').onclick=()=>exportText('웹소설작업실_백업_'+today()+'.json',JSON.stringify({app:'webnovel-studio',v:1,works,eps}));
+ $('#bk-load').onclick=()=>$('#bk-file').click();
+ $('#bk-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='webnovel-studio'||typeof d.works!=='object'||typeof d.eps!=='object')throw 0;
+   let n=0;for(const[k,w]of Object.entries(d.works)){if(w&&typeof w==='object'&&w.genre&&GM[w.genre]){works[k]=Object.assign({},w,{id:k});mark('w-'+k);n++}}
+   for(const[k,ep]of Object.entries(d.eps)){if(ep&&typeof ep==='object'&&typeof ep.body==='string'&&d.works[ep.w]){eps[k]=Object.assign({ck:{}},ep,{id:k});mark('e-'+k)}}
+   $('#bk-msg').textContent=`작품 ${n}개를 불러왔어요.`;render()}
+  catch(err){$('#bk-msg').textContent='이 파일은 웹소설 작업실 백업 파일이 아니에요.'}};
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

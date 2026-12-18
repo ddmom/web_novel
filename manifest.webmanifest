@@ -1,0 +1,17 @@
+{
+  "name": "웹소설 작업실",
+  "short_name": "웹소설작업실",
+  "description": "장르별 포인트, 성공작 후킹 분석, 연재 비법, 작품 기획과 회차 원고 점검을 한 곳에서 하는 웹소설 창작 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5f2",
+  "theme_color": "#1d1d1f",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
